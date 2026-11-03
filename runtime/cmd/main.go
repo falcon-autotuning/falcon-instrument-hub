@@ -352,6 +352,9 @@ func (deps RuntimeDependencies) NewRuntime(
 		return services, fmt.Errorf("failed to load configuration: %w", err)
 	}
 	ports, err := deps.configProvider.NewConnectedPorts(cfg.InstrumentServer.Instruments, cfg.Wiremap)
+	if err != nil {
+		return nil, fmt.Errorf("failed to produce ports: %w", err)
+	}
 
 	logger.LogStats()
 

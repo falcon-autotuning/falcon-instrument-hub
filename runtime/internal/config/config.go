@@ -371,8 +371,8 @@ type InstrumentCharacteristic struct {
 	Identifier     CharacteristicIdentifier                          `yaml:"identifier" json:"identifier"`
 	Characteristic instrumentcharacteristic.InstrumentCharacteristic `yaml:"-" json:"-"`
 
-	ReadCommand  APIParseCharacteristic `yaml:"readCommand,omitempty" json:"readCommand"`
-	WriteCommand APIParseCharacteristic `yaml:"writeCommand,omitempty" json:"writeCommand"`
+	ReadCommand  APIParseCharacteristic `yaml:"readCommand,omitempty" json:"readCommand,omitempty"`
+	WriteCommand APIParseCharacteristic `yaml:"writeCommand,omitempty" json:"writeCommand,omitempty"`
 }
 
 func (c *InstrumentCharacteristic) Validate(
