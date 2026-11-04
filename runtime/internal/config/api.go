@@ -13,7 +13,7 @@ type IoConfig struct {
 	Scale           float64 `yaml:"scale"`
 }
 
-// InstrumentConfigFile represents the top-level structure of an instrument Configuration YAML file.
+// InstrumentConfigFile is the top-level of an instrument Configuration YAML
 type InstrumentConfigFile struct {
 	Name     string              `yaml:"name"`
 	APIref   string              `yaml:"api_ref"`
@@ -23,24 +23,39 @@ type InstrumentConfigFile struct {
 func ParseInstrumentConfig(path string) (*InstrumentConfigFile, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read instrument API file %s: %w", path, err)
+		return nil, fmt.Errorf(
+			"failed to read instrument API file %s: %w",
+			path,
+			err,
+		)
 	}
 
 	var config InstrumentConfigFile
 	if err := yaml.Unmarshal(data, &config); err != nil {
-		return nil, fmt.Errorf("failed to parse instrument API file %s: %w", path, err)
+		return nil, fmt.Errorf(
+			"failed to parse instrument API file %s: %w",
+			path,
+			err,
+		)
 	}
 
 	if config.Name == "" {
-		return nil, fmt.Errorf("instrument config file %s missing instrument name", path)
+		return nil, fmt.Errorf(
+			"instrument config file %s missing instrument name",
+			path,
+		)
 	}
 	if config.APIref == "" {
-		return nil, fmt.Errorf("instrument config file %s missing instrument API reference", path)
+		return nil, fmt.Errorf(
+			"instrument config file %s missing instrument API reference",
+			path,
+		)
 	}
 	return &config, nil
 }
 
-// InstrumentAPI represents the top-level structure of an instrument API YAML file.
+// InstrumentAPI represents the top-level structure of an instrument API YAML
+// file.
 type InstrumentAPI struct {
 	APIVersion    string                  `yaml:"api_version"`
 	Instrument    APIInstrument           `yaml:"instrument"`
@@ -102,19 +117,33 @@ type (
 func ParseInstrumentAPI(path string) (*InstrumentAPI, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read instrument API file %s: %w", path, err)
+		return nil, fmt.Errorf(
+			"failed to read instrument API file %s: %w",
+			path,
+			err,
+		)
 	}
 
 	var api InstrumentAPI
 	if err := yaml.Unmarshal(data, &api); err != nil {
-		return nil, fmt.Errorf("failed to parse instrument API file %s: %w", path, err)
+		return nil, fmt.Errorf(
+			"failed to parse instrument API file %s: %w",
+			path,
+			err,
+		)
 	}
 
 	if api.Instrument.Identifier == "" {
-		return nil, fmt.Errorf("instrument API file %s missing instrument identifier", path)
+		return nil, fmt.Errorf(
+			"instrument API file %s missing instrument identifier",
+			path,
+		)
 	}
 	if api.Instrument.Vendor == "" {
-		return nil, fmt.Errorf("instrument API file %s missing instrument vendor", path)
+		return nil, fmt.Errorf(
+			"instrument API file %s missing instrument vendor",
+			path,
+		)
 	}
 	return &api, nil
 }

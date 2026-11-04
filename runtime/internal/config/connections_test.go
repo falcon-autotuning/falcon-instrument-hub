@@ -1685,18 +1685,3 @@ api_ref: %s
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "unable to find API parameter")
 }
-
-// func TestBuildPortLibrary_RealConfig(t *testing.T) {
-// 	cfg, err := LoadConfig("testdata/hub.yaml")
-// 	require.NoError(t, err)
-//
-// 	err = Validate(cfg)
-// 	require.NoError(t, err)
-//
-// 	ports, err := BuildPortLibrary(
-// 		cfg.InstrumentServer.Instruments,
-// 	)
-//
-// 	require.NoError(t, err)
-// 	require.NotEmpty(t, ports)
-// }

@@ -3,9 +3,10 @@ package config
 import (
 	"testing"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 )
 
 func TestUnit_String(t *testing.T) {

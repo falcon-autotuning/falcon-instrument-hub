@@ -359,7 +359,8 @@ var characteristicTypes = map[instrumentcharacteristic.InstrumentCharacteristic]
 	instrumentcharacteristic.InstrumentCharacteristicSourceVoltage:    falconcore.Volt,
 	instrumentcharacteristic.InstrumentCharacteristicVoltageRampSlope: falconcore.VoltsPerSecond,
 	instrumentcharacteristic.InstrumentCharacteristicSourceCurrent:    falconcore.Ampere,
-	// instrumentcharacteristic.InstrumentCharacteristicCurrentRampSlope: falconcore.AmperesPerSec,  NOTE: We don't currently support this unit
+	// instrumentcharacteristic.InstrumentCharacteristicCurrentRampSlope:
+	// falconcore.AmperesPerSec,  NOTE: We don't currently support this unit
 	instrumentcharacteristic.InstrumentCharacteristicSourceFrequency: falconcore.Hertz,
 	instrumentcharacteristic.InstrumentCharacteristicSinkFrequency:   falconcore.Hertz,
 	instrumentcharacteristic.InstrumentCharacteristicAcAmplitude:     falconcore.Volt,
@@ -388,7 +389,8 @@ func getUnitMatchingCharacteristic(
 		)
 	}
 
-	// For min/max characteristics, derive the unit from the backing API parameter.
+	// For min/max characteristics, derive the unit from the backing API
+	// parameter.
 	parameterName := char.ReadCommand.ParameterName
 	if parameterName == "" {
 		parameterName = char.WriteCommand.ParameterName
@@ -438,7 +440,10 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 			)
 		}
 		api, err := ParseInstrumentAPI(
-			filepath.Join(filepath.Dir(instrument.ConfigPath), config.APIref),
+			filepath.Join(
+				filepath.Dir(instrument.ConfigPath),
+				config.APIref,
+			),
 		)
 		if err != nil {
 			return nil, fmt.Errorf(
@@ -525,7 +530,10 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 				0,
 				io,
 				config.IOconfig[io.Name],
-				fmt.Sprintf("instrument %q global IO", config.Name),
+				fmt.Sprintf(
+					"instrument %q global IO",
+					config.Name,
+				),
 			); err != nil {
 				return nil, err
 			}
@@ -551,13 +559,17 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 			portAccess := characteristicAccess(
 				characteristic,
 			)
-			// Begin defining the parts to build up characteristic ports
+			// Begin defining the parts to build up characteristic
+			// ports
 			instrumentName := config.Name
 			instrumentType := instrument.InstrumentType
 			role := porttype.PortTypeSetting
 			access := portAccess
 			characteristicType := characteristic.Characteristic
-			unit, err := getUnitMatchingCharacteristic(characteristic, api)
+			unit, err := getUnitMatchingCharacteristic(
+				characteristic,
+				api,
+			)
 			if err != nil {
 				return nil, err
 			}
@@ -632,10 +644,12 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 	return library, nil
 }
 
-// ConnectedPort is a PortEntry merged with the contents of the WireMap for falcon indexing
+// ConnectedPort is a PortEntry merged with the contents of the WireMap for
+// falcon indexing
 type ConnectedPort struct {
 	PortEntry
-	// PortName is the fully qualified port name, e.g. "Mock.Source1.analog.voltage".
+	// PortName is the fully qualified port name, e.g.
+	// "Mock.Source1.analog.voltage".
 	PortName PortName
 	// DeviceName is the logical device name, e.g. "P1".
 	DeviceName falconcore.ConnectionName

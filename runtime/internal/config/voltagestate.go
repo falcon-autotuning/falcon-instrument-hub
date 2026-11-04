@@ -50,13 +50,20 @@ type VoltageState struct {
 	Unit Unit `yaml:"unit" json:"unit"`
 }
 
-func (v VoltageState) FindMatchingDeviceName(allDeviceConns []falconcore.Connection) (falconcore.ConnectionName, error) {
+func (v VoltageState) FindMatchingDeviceName(
+	allDeviceConns []falconcore.Connection,
+) (falconcore.ConnectionName, error) {
 	for _, conn := range allDeviceConns {
 		if v.Connection == conn.Name {
 			return conn.Name, nil
 		}
 	}
-	return falconcore.ConnectionName(""), fmt.Errorf("improper voltage state with name %s not present in the device config", v.Connection)
+	return falconcore.ConnectionName(
+			"",
+		), fmt.Errorf(
+			"improper voltage state with name %s not present in the device config",
+			v.Connection,
+		)
 }
 
 func NewZeroState(DeviceName falconcore.ConnectionName) VoltageState {
@@ -65,7 +72,9 @@ func NewZeroState(DeviceName falconcore.ConnectionName) VoltageState {
 
 type VoltageStates []VoltageState
 
-func (v VoltageStates) FindMatchingDeviceNames(allDeviceConns []falconcore.Connection) ([]falconcore.ConnectionName, error) {
+func (v VoltageStates) FindMatchingDeviceNames(
+	allDeviceConns []falconcore.Connection,
+) ([]falconcore.ConnectionName, error) {
 	var found []falconcore.ConnectionName
 	for _, state := range v {
 		name, err := state.FindMatchingDeviceName(allDeviceConns)

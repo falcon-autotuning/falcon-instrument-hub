@@ -73,8 +73,11 @@ func loadConfig(deviceConfigPath string) (*falconconfig.Handle, error) {
 	return ch, nil
 }
 
-// Bypass Config port in falconcore package by opening the C handle once again for config, unpacking the Connections and safely shutting back down.
-func acquireAllDeviceConns(quantumDotConfigPath string) (falconcore.Connections, error) {
+// Bypass Config port in falconcore package by opening the C handle once again
+// for config, unpacking the Connections and safely shutting back down.
+func acquireAllDeviceConns(
+	quantumDotConfigPath string,
+) (falconcore.Connections, error) {
 	conf, err := loadConfig(quantumDotConfigPath)
 	if err != nil {
 		return falconcore.Connections{}, err
@@ -103,7 +106,10 @@ func ResolveWiremap(
 	}
 
 	// Build lookup table once.
-	gates := make(map[falconcore.ConnectionName]falconcore.Connection, len(listConnections))
+	gates := make(
+		map[falconcore.ConnectionName]falconcore.Connection,
+		len(listConnections),
+	)
 
 	for _, gate := range listConnections {
 		gates[gate.Name] = gate

@@ -174,7 +174,9 @@ func TestAPIParseCharacteristicValidate_Command(t *testing.T) {
 	require.NoError(t, c.Validate(api))
 }
 
-func TestAPIParseCharacteristicValidate_ParameterNameWithMinReducer(t *testing.T) {
+func TestAPIParseCharacteristicValidate_ParameterNameWithMinReducer(
+	t *testing.T,
+) {
 	api := &InstrumentAPI{
 		IO: []IoType{
 			{
@@ -192,7 +194,9 @@ func TestAPIParseCharacteristicValidate_ParameterNameWithMinReducer(t *testing.T
 	require.NoError(t, c.Validate(api))
 }
 
-func TestAPIParseCharacteristicValidate_ParameterNameWithMaxReducer(t *testing.T) {
+func TestAPIParseCharacteristicValidate_ParameterNameWithMaxReducer(
+	t *testing.T,
+) {
 	api := &InstrumentAPI{
 		IO: []IoType{
 			{

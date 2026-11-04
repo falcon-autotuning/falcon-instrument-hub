@@ -539,7 +539,9 @@ func (i *InstrumentConfig) Resolve() error {
 
 type InstrumentServerConfig struct {
 	RPCPort int `yaml:"rpc-port" json:"rpc-port"`
-	// AutoStart indicates if the hub owns the ISS or if it is persisiting in the background. If the hub owns the ISS then it is responsible for shutting it down
+	// AutoStart indicates if the hub owns the ISS or if it is persisiting
+	// in the background. If the hub owns the ISS then it is responsible for
+	// shutting it down
 	AutoStart   bool               `yaml:"autostart" json:"autostart"`
 	Instruments []InstrumentConfig `yaml:"instruments" json:"instruments"`
 	ISSBinary   string             `yaml:"-" json:"-"`
@@ -585,7 +587,9 @@ type DatabaseConfig struct {
 
 func (d DatabaseConfig) Validate() error {
 	if d.OwnerName == "" {
-		return fmt.Errorf("owner name must be specified to edit the database")
+		return fmt.Errorf(
+			"owner name must be specified to edit the database",
+		)
 	}
 	return nil
 }
@@ -608,7 +612,8 @@ type HubConfig struct {
 	Wiremap []WiremapEntry `yaml:"wiremap" json:"wiremap"`
 	// Global Path to the quantum dot config describing the device loaded
 	QuantumDotConfig string `yaml:"quantum-dot-config" json:"quantum-dot-config"`
-	// Initial Voltage state to allow for connecting to running devices without shocking. defaults to 0V
+	// Initial Voltage state to allow for connecting to running devices
+	// without shocking. defaults to 0V
 	InitialDeviceVoltageState VoltageStates `yaml:"initial-voltage-state" json:"initial-voltage-state"`
 	// NATSURL for establishing communications i.e. nats://derek:pass@localhost:4222
 	Nats NatsConfig `yaml:"nats" json:"nats"`
@@ -708,7 +713,9 @@ func Validate(c *HubConfig) error {
 		return err
 	}
 
-	if err := c.InitialDeviceVoltageState.DefaultToZero(allDeviceConns); err != nil {
+	if err := c.InitialDeviceVoltageState.DefaultToZero(
+		allDeviceConns,
+	); err != nil {
 		return err
 	}
 
