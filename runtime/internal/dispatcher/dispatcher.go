@@ -45,7 +45,6 @@ type MeasurementClient interface {
 // the returned buffers are claimed and tracked.
 type scriptDispatcher struct {
 	client      MeasurementClient
-	requestorID string
 	scriptsPath string
 }
 
@@ -76,7 +75,9 @@ func (d *scriptDispatcher) registerBuffers(
 
 	case instrumentserver.DataBufferArray:
 		for _, bufferID := range v {
-			if err := d.client.RegisterBuffer(bufferID); err != nil {
+			if err := d.client.RegisterBuffer(
+				bufferID,
+			); err != nil {
 				return err
 			}
 		}
@@ -251,14 +252,18 @@ func (d *MeasurementDispatcher) ConsumeMeasurementSamples(
 		ConsumeSamples(string, string) ([]float64, error)
 	})
 	if !ok {
-		return nil, fmt.Errorf("buffer manager does not support sample consumption")
+		return nil, fmt.Errorf(
+			"buffer manager does not support sample consumption",
+		)
 	}
 	return consumer.ConsumeSamples(measurementID, bufferID)
 }
 
 // ReleaseMeasurementBuffers cleans up any buffers left after an early return.
 // Registration-only implementations used for scalar results need no cleanup.
-func (d *MeasurementDispatcher) ReleaseMeasurementBuffers(measurementID string) {
+func (d *MeasurementDispatcher) ReleaseMeasurementBuffers(
+	measurementID string,
+) {
 	if releaser, ok := d.buffers.(interface {
 		ReleaseRequestor(string) error
 	}); ok {

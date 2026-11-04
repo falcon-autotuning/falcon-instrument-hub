@@ -7,9 +7,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
 )
 
 type mockExecutor struct {
@@ -163,7 +164,7 @@ func TestScriptDispatcherRunMeasurement_NoBuffers(t *testing.T) {
 		os.WriteFile(
 			filepath.Join(tmpDir, "measure.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 
@@ -197,7 +198,7 @@ func TestScriptDispatcherRunMeasurement_DataBuffer(
 		os.WriteFile(
 			filepath.Join(tmpDir, "script.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	client := &mockMeasurementClient{
@@ -245,7 +246,7 @@ func TestScriptDispatcherRunMeasurement_DataBufferArray(
 		os.WriteFile(
 			filepath.Join(tmpDir, "script.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	client := &mockMeasurementClient{
@@ -299,7 +300,7 @@ func TestScriptDispatcherRunMeasurement_RegisterFails(
 		os.WriteFile(
 			filepath.Join(tmpDir, "script.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	client := &mockMeasurementClient{
@@ -343,7 +344,7 @@ func TestMeasurementDispatcherRunMeasurement(
 		os.WriteFile(
 			filepath.Join(tmpDir, "script.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	exec := &mockExecutor{
@@ -389,7 +390,7 @@ func TestMeasurementDispatcherRunMeasurement_Error(
 		os.WriteFile(
 			filepath.Join(tmpDir, "script.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	exec := &mockExecutor{
@@ -424,7 +425,7 @@ func TestMeasurementDispatcherRunAll(
 		os.WriteFile(
 			filepath.Join(tmpDir, "s1.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	require.NoError(
@@ -432,7 +433,7 @@ func TestMeasurementDispatcherRunAll(
 		os.WriteFile(
 			filepath.Join(tmpDir, "s2.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	require.NoError(
@@ -440,7 +441,7 @@ func TestMeasurementDispatcherRunAll(
 		os.WriteFile(
 			filepath.Join(tmpDir, "s3.lua"),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 	exec := &mockExecutor{
