@@ -8,11 +8,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrument"
-	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentcharacteristic"
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrument"
+	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentcharacteristic"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 )
 
 func TestReducerValidateUnknown(t *testing.T) {
@@ -441,7 +443,7 @@ instrument:
 commands:
   VOLT?: {}
 `),
-			0600,
+			0o600,
 		),
 	)
 
@@ -453,7 +455,7 @@ commands:
 name: test
 api_ref: api.yaml
 `),
-			0600,
+			0o600,
 		),
 	)
 
@@ -596,7 +598,7 @@ instrument-server:
     - config: config.yml
       plugin: plugin.so
       type: dc_voltage_source
-`), 0600))
+`), 0o600))
 
 	cfg, err := LoadConfig(file)
 
@@ -615,7 +617,7 @@ func TestLoadConfigBadYaml(t *testing.T) {
 
 	require.NoError(
 		t,
-		os.WriteFile(file, []byte(":\n:\n:\n"), 0600),
+		os.WriteFile(file, []byte(":\n:\n:\n"), 0o600),
 	)
 
 	_, err := LoadConfig(file)
@@ -784,7 +786,7 @@ instrument-server:
 			instrument2Config,
 			instrument2Plugin,
 		)),
-		0644,
+		0o644,
 	)
 	require.NoError(t, err)
 
@@ -876,7 +878,7 @@ instrument-server:
       plugin: bad
     - :
 `),
-		0644,
+		0o644,
 	)
 	require.NoError(t, err)
 

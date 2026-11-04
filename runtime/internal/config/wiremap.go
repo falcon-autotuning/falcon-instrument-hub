@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"os"
 
+	"gopkg.in/yaml.v3"
+
 	falconconfig "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/physics/config/core/config"
 	falconloader "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/physics/config/loader"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
-	"gopkg.in/yaml.v3"
 )
 
 // WireMap is the top-level YAML structure and deprecated
