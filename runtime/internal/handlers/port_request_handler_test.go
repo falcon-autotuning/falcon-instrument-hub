@@ -5,13 +5,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrument"
-	falconports "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/ports"
-	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/porttype"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/nats-io/nats.go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrument"
+	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/porttype"
+
+	falconports "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/ports"
 
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/api"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
@@ -194,7 +196,10 @@ func TestSerializePortsToCerealJSON_HappyPath(t *testing.T) {
 				InstrumentType: instrument.DcVoltageSource,
 			},
 			PortName: "Mock.Source1.analog.voltage",
-			Handle:   falconcore.Connection{Name: "P1", Type: falconcore.PlungerGate},
+			Handle: falconcore.Connection{
+				Name: "P1",
+				Type: falconcore.PlungerGate,
+			},
 		},
 	})
 

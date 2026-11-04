@@ -4,11 +4,13 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/nats-io/nats.go"
+
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/access"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentport"
-	falconports "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/ports"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/scope"
-	"github.com/nats-io/nats.go"
+
+	falconports "github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/ports"
 
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/api"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
@@ -50,7 +52,10 @@ func (h *PortRequestHandler) Subscribe(nc *nats.Conn) error {
 	h.nc = nc
 	var err error
 
-	h.subscription, err = nc.Subscribe(PortRequestSubject, h.handlePortRequest)
+	h.subscription, err = nc.Subscribe(
+		PortRequestSubject,
+		h.handlePortRequest,
+	)
 	if err != nil {
 		return fmt.Errorf(
 			"failed to subscribe to %s: %w",
@@ -59,7 +64,10 @@ func (h *PortRequestHandler) Subscribe(nc *nats.Conn) error {
 		)
 	}
 
-	h.logger.Info(PortRequestHandlerName, "Subscribed to "+PortRequestSubject)
+	h.logger.Info(
+		PortRequestHandlerName,
+		"Subscribed to "+PortRequestSubject,
+	)
 	return nil
 }
 
@@ -83,7 +91,11 @@ func (h *PortRequestHandler) Unsubscribe() error {
 func (h *PortRequestHandler) handlePortRequest(msg *nats.Msg) {
 	h.logger.Debug(
 		PortRequestHandlerName,
-		fmt.Sprintf("Received %s : %s", PortRequestType, string(msg.Data)),
+		fmt.Sprintf(
+			"Received %s : %s",
+			PortRequestType,
+			string(msg.Data),
+		),
 	)
 
 	// Parse the request
@@ -91,7 +103,11 @@ func (h *PortRequestHandler) handlePortRequest(msg *nats.Msg) {
 	if err := json.Unmarshal(msg.Data, &request); err != nil {
 		h.logger.Error(
 			PortRequestHandlerName,
-			fmt.Sprintf("Failed to unmarshal %s : %v", PortRequestType, err),
+			fmt.Sprintf(
+				"Failed to unmarshal %s : %v",
+				PortRequestType,
+				err,
+			),
 		)
 		return
 	}
@@ -140,7 +156,11 @@ func (h *PortRequestHandler) handlePortRequest(msg *nats.Msg) {
 	if err != nil {
 		h.logger.Error(
 			PortRequestHandlerName,
-			fmt.Sprintf("Failed to marshal %s : %v", PortPayloadType, err),
+			fmt.Sprintf(
+				"Failed to marshal %s : %v",
+				PortPayloadType,
+				err,
+			),
 		)
 		return
 	}
@@ -149,7 +169,11 @@ func (h *PortRequestHandler) handlePortRequest(msg *nats.Msg) {
 	if err := h.nc.Publish(PortPayloadSubject, responseData); err != nil {
 		h.logger.Error(
 			PortRequestHandlerName,
-			fmt.Sprintf("Failed to publish %s : %v", PortPayloadType, err),
+			fmt.Sprintf(
+				"Failed to publish %s : %v",
+				PortPayloadType,
+				err,
+			),
 		)
 		return
 	}
@@ -160,16 +184,24 @@ func (h *PortRequestHandler) handlePortRequest(msg *nats.Msg) {
 	)
 }
 
-func serializePortsToCerealJSON(connectedPorts []config.ConnectedPort) (string, error) {
+func serializePortsToCerealJSON(
+	connectedPorts []config.ConnectedPort,
+) (string, error) {
 	if len(connectedPorts) == 0 {
 		portsHandle, err := falconports.NewEmpty()
 		if err != nil {
-			return "", fmt.Errorf("failed to create empty ports handle: %w", err)
+			return "", fmt.Errorf(
+				"failed to create empty ports handle: %w",
+				err,
+			)
 		}
 
 		jsonStr, err := portsHandle.ToJSON()
 		if err != nil {
-			return "", fmt.Errorf("failed to serialize empty ports: %w", err)
+			return "", fmt.Errorf(
+				"failed to serialize empty ports: %w",
+				err,
+			)
 		}
 
 		return jsonStr, nil
@@ -180,7 +212,12 @@ func serializePortsToCerealJSON(connectedPorts []config.ConnectedPort) (string, 
 		conn := cp.Handle
 		unit, err := cp.Unit.NewSymbolUnit()
 		if err != nil {
-			return "", fmt.Errorf("failed to create unit %q for port %s: %w", cp.Unit, cp.PortName, err)
+			return "", fmt.Errorf(
+				"failed to create unit %q for port %s: %w",
+				cp.Unit,
+				cp.PortName,
+				err,
+			)
 		}
 		realconn, err := conn.NewFalconConnection()
 		if err != nil {
@@ -189,14 +226,42 @@ func serializePortsToCerealJSON(connectedPorts []config.ConnectedPort) (string, 
 
 		var h *instrumentport.Handle
 		if cp.IsKnob() {
-			h, err = instrumentport.NewKnob(string(cp.PortName), cp.InstrumentName, realconn, cp.InstrumentType, unit, cp.Description)
+			h, err = instrumentport.NewKnob(
+				string(cp.PortName),
+				cp.InstrumentName,
+				realconn,
+				cp.InstrumentType,
+				unit,
+				cp.Description,
+			)
 		} else if cp.IsMeter() {
-			h, err = instrumentport.NewMeter(string(cp.PortName), cp.InstrumentName, realconn, cp.InstrumentType, unit, cp.Description)
+			h, err = instrumentport.NewMeter(
+				string(cp.PortName),
+				cp.InstrumentName,
+				realconn,
+				cp.InstrumentType,
+				unit,
+				cp.Description,
+			)
 		} else {
-			h, err = instrumentport.NewSetting(string(cp.PortName), cp.InstrumentName, scope.Scope(cp.Scope), access.Access(cp.Access), cp.Characteristic, realconn, cp.InstrumentType, unit, cp.Description)
+			h, err = instrumentport.NewSetting(
+				string(cp.PortName),
+				cp.InstrumentName,
+				scope.Scope(cp.Scope),
+				access.Access(cp.Access),
+				cp.Characteristic,
+				realconn,
+				cp.InstrumentType,
+				unit,
+				cp.Description,
+			)
 		}
 		if err != nil {
-			return "", fmt.Errorf("failed to create instrument port for %s: %w", cp.PortName, err)
+			return "", fmt.Errorf(
+				"failed to create instrument port for %s: %w",
+				cp.PortName,
+				err,
+			)
 		}
 		portHandles = append(portHandles, h)
 	}

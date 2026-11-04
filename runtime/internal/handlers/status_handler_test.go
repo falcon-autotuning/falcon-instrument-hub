@@ -56,7 +56,10 @@ func TestStatusHandler_PeriodicPublishing(t *testing.T) {
 		},
 	)
 	if err != nil {
-		t.Fatalf("Failed to subscribe to STATUS.instrument-server: %v", err)
+		t.Fatalf(
+			"Failed to subscribe to STATUS.instrument-server: %v",
+			err,
+		)
 	}
 	defer statusSub.Unsubscribe()
 
@@ -101,12 +104,19 @@ func TestStatusHandler_PeriodicPublishing(t *testing.T) {
 	for i, msg := range receivedMessages {
 		var status api.Status
 		if err := json.Unmarshal(msg.Data, &status); err != nil {
-			t.Fatalf("Message %d: Failed to unmarshal status: %v", i+1, err)
+			t.Fatalf(
+				"Message %d: Failed to unmarshal status: %v",
+				i+1,
+				err,
+			)
 		}
 
 		// Verify status is always true
 		if !status.Status {
-			t.Errorf("Message %d: Expected status to be true, got false", i+1)
+			t.Errorf(
+				"Message %d: Expected status to be true, got false",
+				i+1,
+			)
 		}
 
 		// Verify timestamp is recent (within last 10 seconds)
@@ -150,7 +160,10 @@ func TestStatusHandler_PeriodicPublishing(t *testing.T) {
 				float64(timeDiff)/1000000.0,
 			)
 		} else {
-			t.Logf("✓ Messages are ~4 seconds apart: %.2f seconds", float64(timeDiff)/1000000.0)
+			t.Logf(
+				"✓ Messages are ~4 seconds apart: %.2f seconds",
+				float64(timeDiff)/1000000.0,
+			)
 		}
 	}
 
@@ -219,7 +232,9 @@ func TestStatusHandler_StartStop(t *testing.T) {
 
 	// Verify stopped state
 	if statusHandler.IsRunning() {
-		t.Error("Expected status handler to not be running after Stop()")
+		t.Error(
+			"Expected status handler to not be running after Stop()",
+		)
 	}
 
 	// Test double stop (should not error)
@@ -273,7 +288,10 @@ func TestStatusHandler_StopBehavior(t *testing.T) {
 		},
 	)
 	if err != nil {
-		t.Fatalf("Failed to subscribe to STATUS.instrument-server: %v", err)
+		t.Fatalf(
+			"Failed to subscribe to STATUS.instrument-server: %v",
+			err,
+		)
 	}
 	defer statusSub.Unsubscribe()
 
@@ -363,7 +381,10 @@ func TestStatusHandler_MessageFormat(t *testing.T) {
 		},
 	)
 	if err != nil {
-		t.Fatalf("Failed to subscribe to STATUS.instrument-server: %v", err)
+		t.Fatalf(
+			"Failed to subscribe to STATUS.instrument-server: %v",
+			err,
+		)
 	}
 	defer statusSub.Unsubscribe()
 
@@ -393,11 +414,17 @@ func TestStatusHandler_MessageFormat(t *testing.T) {
 
 		// Verify required fields exist and have correct types
 		if status.Status != true {
-			t.Errorf("Expected status to be true, got %t", status.Status)
+			t.Errorf(
+				"Expected status to be true, got %t",
+				status.Status,
+			)
 		}
 
 		if status.Timestamp <= 0 {
-			t.Errorf("Expected positive timestamp, got %d", status.Timestamp)
+			t.Errorf(
+				"Expected positive timestamp, got %d",
+				status.Timestamp,
+			)
 		}
 
 		// Verify JSON contains expected fields
@@ -409,14 +436,21 @@ func TestStatusHandler_MessageFormat(t *testing.T) {
 		expectedFields := []string{"status", "timestamp"}
 		for _, field := range expectedFields {
 			if _, exists := rawJson[field]; !exists {
-				t.Errorf("Missing required field '%s' in JSON", field)
+				t.Errorf(
+					"Missing required field '%s' in JSON",
+					field,
+				)
 			}
 		}
 
 		// Verify no extra fields
 		if len(rawJson) != len(expectedFields) {
-			t.Errorf("Expected exactly %d fields in JSON, got %d: %v",
-				len(expectedFields), len(rawJson), rawJson)
+			t.Errorf(
+				"Expected exactly %d fields in JSON, got %d: %v",
+				len(expectedFields),
+				len(rawJson),
+				rawJson,
+			)
 		}
 
 		t.Logf("✓ Status message format correct: %s", string(msg.Data))

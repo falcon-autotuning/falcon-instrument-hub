@@ -90,7 +90,10 @@ func (h *StatusHandler) publishStatusLoop() {
 		case <-ticker.C:
 			h.publishStatus()
 		case <-h.ctx.Done():
-			h.logger.Debug("STATUS_HANDLER", "Status publishing loop stopped")
+			h.logger.Debug(
+				"STATUS_HANDLER",
+				"Status publishing loop stopped",
+			)
 			return
 		}
 	}
@@ -121,16 +124,25 @@ func (h *StatusHandler) publishStatus() {
 	if err != nil {
 		h.logger.Error(
 			"STATUS_HANDLER",
-			fmt.Sprintf("Failed to marshal status message: %v", err),
+			fmt.Sprintf(
+				"Failed to marshal status message: %v",
+				err,
+			),
 		)
 		return
 	}
 
 	// Publish to STATUS.instrument-server
-	if err := nc.Publish("STATUS.instrument-server", statusData); err != nil {
+	if err := nc.Publish(
+		"STATUS.instrument-server",
+		statusData,
+	); err != nil {
 		h.logger.Error(
 			"STATUS_HANDLER",
-			fmt.Sprintf("Failed to publish status message: %v", err),
+			fmt.Sprintf(
+				"Failed to publish status message: %v",
+				err,
+			),
 		)
 		return
 	}

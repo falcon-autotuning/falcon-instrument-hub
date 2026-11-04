@@ -3,12 +3,13 @@ package handlers
 import (
 	"testing"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/nats-io/nats.go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 )
 
 func TestManagerOperations(t *testing.T) {

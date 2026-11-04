@@ -5,12 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/api"
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/nats-io/nats.go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/api"
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 )
 
 func runNATSServer(t *testing.T) *server.Server {
@@ -56,9 +57,12 @@ func TestDeviceConfigHandler(t *testing.T) {
 
 	responseCh := make(chan *nats.Msg, 1)
 
-	sub, err := nc.Subscribe(deviceConfigResponseSubject, func(msg *nats.Msg) {
-		responseCh <- msg
-	})
+	sub, err := nc.Subscribe(
+		deviceConfigResponseSubject,
+		func(msg *nats.Msg) {
+			responseCh <- msg
+		},
+	)
 	require.NoError(t, err)
 	defer sub.Unsubscribe()
 

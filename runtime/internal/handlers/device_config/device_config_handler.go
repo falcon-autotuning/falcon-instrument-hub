@@ -56,7 +56,10 @@ func (h *Handler) Subscribe(nc *nats.Conn) error {
 
 	h.logger.Info(
 		handlerName,
-		fmt.Sprintf("Subscribed to %s channels", deviceConfigRequestSubject),
+		fmt.Sprintf(
+			"Subscribed to %s channels",
+			deviceConfigRequestSubject,
+		),
 	)
 	log.Printf(
 		"%s subscribed to %s channels",
@@ -90,13 +93,18 @@ func (h *Handler) Unsubscribe() error {
 	return nil
 }
 
-// handleDeviceConfigRequest processes incoming INSTRUMENTHUB.DEVICE_CONFIG_REQUEST messages
+// handleDeviceConfigRequest processes incoming
+// INSTRUMENTHUB.DEVICE_CONFIG_REQUEST messages
 func (h *Handler) handleDeviceConfigRequest(msg *nats.Msg) {
 	rawData := msg.Data
 
 	h.logger.Debug(
 		handlerName,
-		fmt.Sprintf("Received request on %s: %s", deviceConfigRequestSubject, string(rawData)),
+		fmt.Sprintf(
+			"Received request on %s: %s",
+			deviceConfigRequestSubject,
+			string(rawData),
+		),
 	)
 
 	var deviceConfigReq api.DeviceConfigRequest
@@ -124,7 +132,8 @@ func (h *Handler) parseRequest(
 	return nil
 }
 
-// sendDeviceConfigResponse sends the device config in cereal JSON format so that
+// sendDeviceConfigResponse sends the device config in cereal JSON format so
+// that
 // C++ Config::from_json_string can parse it directly.
 func (h *Handler) sendDeviceConfigResponse() error {
 	// Create the response
@@ -136,11 +145,17 @@ func (h *Handler) sendDeviceConfigResponse() error {
 	// Marshal the response
 	responseData, err := json.Marshal(response)
 	if err != nil {
-		return fmt.Errorf("failed to marshal device config response: %v", err)
+		return fmt.Errorf(
+			"failed to marshal device config response: %v",
+			err,
+		)
 	}
 
 	// Send response to FALCON.DEVICE_CONFIG_RESPONSE
-	if err := h.nc.Publish(deviceConfigResponseSubject, responseData); err != nil {
+	if err := h.nc.Publish(
+		deviceConfigResponseSubject,
+		responseData,
+	); err != nil {
 		return fmt.Errorf(
 			"failed to send response to %s: %v",
 			deviceConfigResponseSubject,
@@ -150,7 +165,10 @@ func (h *Handler) sendDeviceConfigResponse() error {
 
 	h.logger.Debug(
 		handlerName,
-		fmt.Sprintf("Sent device config response to %s", deviceConfigResponseSubject),
+		fmt.Sprintf(
+			"Sent device config response to %s",
+			deviceConfigResponseSubject,
+		),
 	)
 	h.logger.Info(
 		handlerName,

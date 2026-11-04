@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/nats-io/nats.go"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/databuffer"
 	dispatcherpkg "github.com/falcon-autotuning/instrument-server/runtime/internal/dispatcher"
@@ -15,7 +17,6 @@ import (
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/settingrouter"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/settings"
-	"github.com/nats-io/nats.go"
 )
 
 const (
@@ -55,9 +56,12 @@ func NewManager(
 	instrumentMetadata map[settingrouter.InstrumentName]settingrouter.InstrumentMetadata,
 ) *Manager {
 	manager := &Manager{
-		logger:              logger,
-		nc:                  nc,
-		deviceConfigHandler: deviceconfighandlers.NewDeviceConfigHandler(deviceConfigJSON, logger),
+		logger: logger,
+		nc:     nc,
+		deviceConfigHandler: deviceconfighandlers.NewDeviceConfigHandler(
+			deviceConfigJSON,
+			logger,
+		),
 		portRequestHandler: NewPortRequestHandler(
 			logger,
 			ports,
@@ -65,12 +69,15 @@ func NewManager(
 		statusHandler:      NewStatusHandler(logger),
 		deviceStateHandler: devicestatehandlers.NewHandler(logger),
 	}
-	// NOTE: This settingguard is used to block writes when measurements are occuring.
-	// This is to allow measurements to query settings without fear of overwriting
+	// NOTE: This settingguard is used to block writes when measurements are
+	// occuring. This is to allow measurements to query settings without
+	// fear of overwriting
 	// If falcon became multi process this would need to change.
-	// A multiprocess falcon would need to safeguard any nearby gates that could affect the measurement.
-	// This would update the measurementRequest to not assume all unmentioned gates are fixed.
-	// You would need to mutex lock gates, and extend this settingguard to operate on the individual gate basis
+	// A multiprocess falcon would need to safeguard any nearby gates that
+	// could affect the measurement. This would update the
+	// measurementRequest to not assume all unmentioned gates are fixed. You
+	// would need to mutex lock gates, and extend this settingguard to
+	// operate on the individual gate basis
 	guard := settingguard.Guard{}
 	bufferManager := databuffer.NewDataBufferManager(
 		dispatcher,
@@ -122,7 +129,10 @@ func NewManager(
 // Start initializes all handlers and their subscriptions
 func (m *Manager) Start() error {
 	if m.instrumentError != nil {
-		return fmt.Errorf("invalid instrument configuration: %w", m.instrumentError)
+		return fmt.Errorf(
+			"invalid instrument configuration: %w",
+			m.instrumentError,
+		)
 	}
 	m.logger.Info(HandlerManagerName, "Starting handler manager")
 
@@ -146,7 +156,10 @@ func (m *Manager) Start() error {
 // instruments are also ready.
 func (m *Manager) StartCoreHandlers() error {
 	if m.instrumentError != nil {
-		return fmt.Errorf("invalid instrument configuration: %w", m.instrumentError)
+		return fmt.Errorf(
+			"invalid instrument configuration: %w",
+			m.instrumentError,
+		)
 	}
 	m.logger.Info(HandlerManagerName, "Starting core handler manager")
 
@@ -167,7 +180,10 @@ func (m *Manager) StartCoreHandlers() error {
 // StartStatus begins STATUS.instrument-server publication.
 func (m *Manager) StartStatus() error {
 	if err := m.statusHandler.Start(m.nc); err != nil {
-		m.logger.Error(HandlerManagerName, "Failed to start status handler")
+		m.logger.Error(
+			HandlerManagerName,
+			"Failed to start status handler",
+		)
 		return err
 	}
 	m.logger.Info(HandlerManagerName, "All handlers started successfully")

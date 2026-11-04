@@ -55,7 +55,10 @@ func (h *Handler) Subscribe(nc *nats.Conn) error {
 
 	h.logger.Info(
 		handlerName,
-		fmt.Sprintf("Subscribed to %s channels", deviceStateRequestSubject),
+		fmt.Sprintf(
+			"Subscribed to %s channels",
+			deviceStateRequestSubject,
+		),
 	)
 	log.Printf(
 		"%s subscribed to %s channels",
@@ -89,13 +92,18 @@ func (h *Handler) Unsubscribe() error {
 	return nil
 }
 
-// handleDeviceStateRequest processes incoming INSTRUMENTHUB.DEVICE_STATE_REQUEST messages
+// handleDeviceStateRequest processes incoming
+// INSTRUMENTHUB.DEVICE_STATE_REQUEST messages
 func (h *Handler) handleDeviceStateRequest(msg *nats.Msg) {
 	rawData := msg.Data
 
 	h.logger.Debug(
 		handlerName,
-		fmt.Sprintf("Received request on %s: %s", deviceStateRequestSubject, string(rawData)),
+		fmt.Sprintf(
+			"Received request on %s: %s",
+			deviceStateRequestSubject,
+			string(rawData),
+		),
 	)
 
 	var deviceStateReq api.DeviceStateRequest
@@ -127,7 +135,10 @@ func (h *Handler) parseRequest(
 // C++ Config::from_json_string can parse it directly.
 func (h *Handler) sendDeviceStateResponse() error {
 	states := devicestate.Manager().Snapshot()
-	resp, err := falconcore.VoltageStatesResponse{Message: "The voltage response", States: states}.NewFalconVoltageStateResponse()
+	resp, err := falconcore.VoltageStatesResponse{
+		Message: "The voltage response",
+		States:  states,
+	}.NewFalconVoltageStateResponse()
 	if err != nil {
 		return err
 	}
@@ -145,10 +156,16 @@ func (h *Handler) sendDeviceStateResponse() error {
 	// Marshal the response
 	responseData, err := json.Marshal(response)
 	if err != nil {
-		return fmt.Errorf("failed to marshal device state response: %v", err)
+		return fmt.Errorf(
+			"failed to marshal device state response: %v",
+			err,
+		)
 	}
 
-	if err := h.nc.Publish(deviceStateResponseSubject, responseData); err != nil {
+	if err := h.nc.Publish(
+		deviceStateResponseSubject,
+		responseData,
+	); err != nil {
 		return fmt.Errorf(
 			"failed to send response to %s: %v",
 			deviceStateResponseSubject,
@@ -158,7 +175,10 @@ func (h *Handler) sendDeviceStateResponse() error {
 
 	h.logger.Debug(
 		handlerName,
-		fmt.Sprintf("Sent device state response to %s", deviceStateResponseSubject),
+		fmt.Sprintf(
+			"Sent device state response to %s",
+			deviceStateResponseSubject,
+		),
 	)
 	h.logger.Info(
 		handlerName,
