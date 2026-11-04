@@ -111,12 +111,12 @@ func buildSweepInfo(
 					Axis:    axis,
 					Points:  points,
 					Start: falconcore.Quantity{
-						Value: labelled.Domain.LesserBound,
-						Unit:  labelled.InstrumentPort.Unit,
+						Value: labelled.LesserBound,
+						Unit:  labelled.Unit,
 					},
 					End: falconcore.Quantity{
-						Value: labelled.Domain.GreaterBound,
-						Unit:  labelled.InstrumentPort.Unit,
+						Value: labelled.GreaterBound,
+						Unit:  labelled.Unit,
 					},
 				},
 			)
@@ -309,9 +309,6 @@ func (h *CartesianMeasurementHandler) BuildDatabaseEntry(
 
 	for i := range shape {
 		axes = append(axes, i)
-	}
-	if err != nil {
-		return falconcore.DatabaseEntry{}, err
 	}
 	unitDomain, err := waveform.Space.Space.CreateArray(axes)
 	if err != nil {

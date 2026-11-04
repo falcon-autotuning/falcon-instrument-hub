@@ -24,7 +24,7 @@ type GlobalAxis uint8
 
 type FixedAxes map[GlobalAxis]float64
 
-// The leaf nodes of the plan
+// NativePlan contains the leaf nodes of the plan
 type NativePlan struct {
 	Input     PrimitiveMeasurementInput
 	FixedAxes FixedAxes
@@ -160,7 +160,7 @@ func convertToTarget(
 
 	cp, found := settingrouter.ResolvePort(port, ports)
 	if !found {
-		return Target{}, fmt.Errorf("Could not find the port")
+		return Target{}, fmt.Errorf("could not find the port")
 	}
 	return Target{
 			Instrument: string(cp.InstrumentName),
@@ -293,7 +293,7 @@ func buildSetters(
 			}
 			incMap := waveform.Space.Increasing[globalAxis]
 
-			increasing, ok := incMap[string(labelled.InstrumentPort.PseudoName.Name)]
+			increasing, ok := incMap[string(labelled.PseudoName.Name)]
 			if !ok {
 				return nil, fmt.Errorf(
 					"missing increasing information for %q",

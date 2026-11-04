@@ -181,7 +181,13 @@ func (h *CartesianMeasurementHandler) Handle(
 			err,
 		)
 	}
-	req.Waveforms[0].Space.Space.Compile() // Necesary to compile the waveform once
+	_, err = req.Waveforms[0].Space.Space.Compile() // Necesary to compile the waveform once
+	if err != nil {
+		return MeasurementResponse{}, fmt.Errorf(
+			"compilation failed: %w",
+			err,
+		)
+	}
 	plan, err := BuildPlan(req, ports, availableDimensions)
 	if err != nil {
 		return MeasurementResponse{}, err
@@ -268,6 +274,10 @@ func (h *CartesianMeasurementHandler) Handle(
 		plan.Shape(),
 		id,
 	)
+	if err != nil {
+		h.logger.Error(h.Name(), fmt.Sprintf("build plan failed: %v", err))
+		return MeasurementResponse{}, err
+	}
 	databaseEntry, err := h.BuildDatabaseEntry(
 		&req,
 		output,
@@ -276,6 +286,10 @@ func (h *CartesianMeasurementHandler) Handle(
 		voltages,
 		id,
 	)
+	if err != nil {
+		h.logger.Error(h.Name(), fmt.Sprintf("build database entry failed: %v", err))
+		return MeasurementResponse{}, err
+	}
 	if err := recorder.Insert(insertEntry, databaseEntry); err != nil {
 		h.logger.Error(h.Name(), "database insertion failed")
 		return MeasurementResponse{}, err
