@@ -143,9 +143,7 @@
       "additionalProperties": false,
       "type": "object",
       "required": [
-        "identifier",
-        "readCommand",
-        "writeCommand"
+        "identifier"
       ]
     },
     "InstrumentConfig": {
