@@ -340,7 +340,11 @@ func (m *DataBufferManager) ConsumeSamples(
 		return nil, fmt.Errorf("buffer %q not found", bufferID)
 	}
 	if tracked.RequestorID != requestorID {
-		return nil, fmt.Errorf("buffer %q does not belong to measurement %q", bufferID, requestorID)
+		return nil, fmt.Errorf(
+			"buffer %q does not belong to measurement %q",
+			bufferID,
+			requestorID,
+		)
 	}
 	defer func() {
 		m.bufferLib.releaseBuffer(bufferID)
@@ -364,7 +368,10 @@ func (m *DataBufferManager) ConsumeSamples(
 	case Uint8:
 		return copySamples(buffer.uint8Slice())
 	default:
-		return nil, fmt.Errorf("unsupported buffer type %d", buffer.dataBufferType())
+		return nil, fmt.Errorf(
+			"unsupported buffer type %d",
+			buffer.dataBufferType(),
+		)
 	}
 }
 
