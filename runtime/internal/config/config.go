@@ -1,5 +1,9 @@
 //go:build cgo
 
+// Package config provides configuration loading, validation, and
+// resolution for the Falcon Instrument Hub. It parses hub, instrument,
+// and API definitions and constructs wiremaps and connected port
+// metadata used by runtime services.
 package config
 
 import (

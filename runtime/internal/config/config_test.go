@@ -747,10 +747,7 @@ func TestLoadConfig_FullConfig(t *testing.T) {
 
 	cfgFile := filepath.Join(tmp, "hub.yaml")
 
-	err := os.WriteFile(
-		cfgFile,
-		[]byte(fmt.Sprintf(
-			`
+	data := fmt.Appendf(nil, `
 wiremap:
   - name: P1
     instrument:
@@ -758,17 +755,17 @@ wiremap:
       channel_group: analog
       index: 1
 quantum-dot-config: %s
-nats: 
+nats:
   host: %s
 database:
   local-database: %s
-  owner: %s 
+  owner: %s
 working-directory: %s
 user-measurement-luas: %s
 
 instrument-server:
   rpc-port: %d
-  autostart: %t 
+  autostart: %t
 
   instruments:
     - config: %s
@@ -777,21 +774,21 @@ instrument-server:
     - config: %s
       plugin: %s
 `,
-			quantumDotConfig,
-			natsURL,
-			localDatabase,
-			owner,
-			workingDirectory,
-			userMeasurementLuas,
-			rpcPort,
-			autostart,
-			instrument1Config,
-			instrument1Plugin,
-			instrument2Config,
-			instrument2Plugin,
-		)),
-		0o644,
+		quantumDotConfig,
+		natsURL,
+		localDatabase,
+		owner,
+		workingDirectory,
+		userMeasurementLuas,
+		rpcPort,
+		autostart,
+		instrument1Config,
+		instrument1Plugin,
+		instrument2Config,
+		instrument2Plugin,
 	)
+
+	err := os.WriteFile(cfgFile, data, 0o644)
 	require.NoError(t, err)
 
 	cfg, err := LoadConfig(cfgFile)
