@@ -75,7 +75,7 @@ wiringDC:
 `
 
 	path := filepath.Join(dir, "device.yaml")
-	err := os.WriteFile(path, []byte(testDeviceConfigYAML), 0644)
+	err := os.WriteFile(path, []byte(testDeviceConfigYAML), 0o644)
 	require.NoError(t, err)
 
 	return path
@@ -183,7 +183,7 @@ wiremap:
 `
 
 	path := filepath.Join(dir, "wiremap.yaml")
-	err := os.WriteFile(path, []byte(testWiremapYAML), 0644)
+	err := os.WriteFile(path, []byte(testWiremapYAML), 0o644)
 	require.NoError(t, err)
 
 	return path
@@ -248,7 +248,7 @@ wiremap:
     name: Source1
     channel_group: analog
     index: 1
-`), 0644)
+`), 0o644)
 	require.NoError(t, err)
 
 	wiremap, err := LoadWiremap(wiremapPath, deviceConfig)
