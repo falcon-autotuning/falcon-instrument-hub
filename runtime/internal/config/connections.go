@@ -10,6 +10,7 @@ import (
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentport"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/porttype"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/scope"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 )
 
@@ -631,7 +632,7 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 	return library, nil
 }
 
-// This is a PortEntry merged with the contents of the WireMap for falcon indexing
+// ConnectedPort is a PortEntry merged with the contents of the WireMap for falcon indexing
 type ConnectedPort struct {
 	PortEntry
 	// PortName is the fully qualified port name, e.g. "Mock.Source1.analog.voltage".
@@ -749,42 +750,42 @@ func (h ConnectedPorts) ResolveConnectedPort(
 	defaultName, err := port.DefaultName()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect a default name for port: %w",
+			"cannot collect a default name for port: %w",
 			err,
 		)
 	}
 	instrumentName, err := port.InstrumentName()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect an instrument name for port: %w",
+			"cannot collect an instrument name for port: %w",
 			err,
 		)
 	}
 	instrumentType, err := port.InstrumentType()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect an instrument type for port: %w",
+			"cannot collect an instrument type for port: %w",
 			err,
 		)
 	}
 	role, err := port.Type()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect a type for port: %w",
+			"cannot collect a type for port: %w",
 			err,
 		)
 	}
 	access, err := port.Access()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect an access for port: %w",
+			"cannot collect an access for port: %w",
 			err,
 		)
 	}
 	characteristic, err := port.Characteristic()
 	if err != nil {
 		return ConnectedPort{}, fmt.Errorf(
-			"Cannot collect a characteristic for port: %w",
+			"cannot collect a characteristic for port: %w",
 			err,
 		)
 	}
@@ -802,7 +803,7 @@ func (h ConnectedPorts) ResolveConnectedPort(
 	}
 	if len(matches) == 0 {
 		return ConnectedPort{}, fmt.Errorf(
-			"No connected port for device_name=%q instrument_name=%q instrument_type=%q role=%d access=%d characteristic=%d",
+			"no connected port for device_name=%q instrument_name=%q instrument_type=%q role=%d access=%d characteristic=%d",
 			defaultName,
 			instrumentName,
 			instrumentType,
@@ -815,7 +816,7 @@ func (h ConnectedPorts) ResolveConnectedPort(
 		return matches[0], nil
 	}
 	return ConnectedPort{}, fmt.Errorf(
-		"Ambiguous connected port for device_name=%q instrument_name=%q instrument_type=%q role=%d access=%d characteristic=%d",
+		"ambiguous connected port for device_name=%q instrument_name=%q instrument_type=%q role=%d access=%d characteristic=%d",
 		defaultName,
 		instrumentName,
 		instrumentType,

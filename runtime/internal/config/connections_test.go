@@ -574,7 +574,7 @@ func TestResolveConnectedPort_NoMatch(t *testing.T) {
 	_, err = ports.ResolveConnectedPort(port)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "No connected port")
+	assert.Contains(t, err.Error(), "no connected port")
 }
 
 func TestResolveConnectedPort_Ambiguous(t *testing.T) {
@@ -621,7 +621,7 @@ func TestResolveConnectedPort_Ambiguous(t *testing.T) {
 	_, err = ports.ResolveConnectedPort(port)
 
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "Ambiguous connected port")
+	assert.Contains(t, err.Error(), "ambiguous connected port")
 }
 
 func TestResolveConnectedPort_IgnoresNonMatchingConnections(t *testing.T) {
@@ -1685,3 +1685,18 @@ api_ref: %s
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "unable to find API parameter")
 }
+
+// func TestBuildPortLibrary_RealConfig(t *testing.T) {
+// 	cfg, err := LoadConfig("testdata/hub.yaml")
+// 	require.NoError(t, err)
+//
+// 	err = Validate(cfg)
+// 	require.NoError(t, err)
+//
+// 	ports, err := BuildPortLibrary(
+// 		cfg.InstrumentServer.Instruments,
+// 	)
+//
+// 	require.NoError(t, err)
+// 	require.NotEmpty(t, ports)
+// }
