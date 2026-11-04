@@ -14,13 +14,14 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/spf13/cobra"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/devicestate"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/measurementdb"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/settingrouter"
-	"github.com/spf13/cobra"
 )
 
 var execCommand = exec.Command
@@ -84,7 +85,10 @@ func stopISSDaemonViaCLI(cfg config.InstrumentServerConfig) {
 
 func waitForISSDaemonStopped(cfg config.InstrumentServerConfig, timeout time.Duration) bool {
 	deadline := time.Now().Add(timeout)
-	address := fmt.Sprintf("%s:%d", defaultHost, cfg.RPCPort)
+	address := net.JoinHostPort(
+		defaultHost,
+		fmt.Sprintf("%d", cfg.RPCPort),
+	)
 	for time.Now().Before(deadline) {
 		conn, err := net.DialTimeout("tcp", address, 100*time.Millisecond)
 		if err != nil {
@@ -125,7 +129,7 @@ func InitializeRuntimeEnvironment(cfg *config.HubConfig) error {
 	log.Printf("working directory set to: %s", cfg.WorkingDirectory)
 
 	cfg.RuntimePaths.Logs = path.Join(cfg.WorkingDirectory, LogsDir)
-	if err := os.MkdirAll(cfg.RuntimePaths.Logs, 0755); err != nil {
+	if err := os.MkdirAll(cfg.RuntimePaths.Logs, 0o755); err != nil {
 		return fmt.Errorf("failed to create log directory: %w", err)
 	}
 	if cfg.Database.LocalDatabase != "" {
@@ -133,7 +137,7 @@ func InitializeRuntimeEnvironment(cfg *config.HubConfig) error {
 	} else {
 		cfg.RuntimePaths.Data = path.Join(cfg.WorkingDirectory, DataDir)
 	}
-	if err := os.MkdirAll(cfg.RuntimePaths.Data, 0755); err != nil {
+	if err := os.MkdirAll(cfg.RuntimePaths.Data, 0o755); err != nil {
 		return fmt.Errorf("failed to create data directory: %w", err)
 	}
 	if cfg.Database.LocalCache != "" {
@@ -141,7 +145,7 @@ func InitializeRuntimeEnvironment(cfg *config.HubConfig) error {
 	} else {
 		cfg.RuntimePaths.DataCache = path.Join(cfg.WorkingDirectory, DataCacheDir)
 
-		if err := os.MkdirAll(cfg.RuntimePaths.DataCache, 0755); err != nil {
+		if err := os.MkdirAll(cfg.RuntimePaths.DataCache, 0o755); err != nil {
 			return fmt.Errorf("failed to create datacache directory: %w", err)
 		}
 	}
@@ -175,7 +179,7 @@ func (r *Runtime) startISSDaemon() (*os.Process, error) {
 	output, err := cmd.CombinedOutput()
 	if len(output) > 0 {
 		logPath := filepath.Join(LogsDir, "iss-daemon.log")
-		if logFile, openErr := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644); openErr == nil {
+		if logFile, openErr := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); openErr == nil {
 			_, _ = logFile.Write(output)
 			_ = logFile.Close()
 		}
@@ -387,7 +391,9 @@ func (deps RuntimeDependencies) NewRuntime(
 		}
 	}
 	// Initiliaze with a DeviceVoltageStates of 0 for all gates
-	devicestate.Startup(buildInitialDeviceVoltageState(cfg.Wiremap, cfg.InitialDeviceVoltageState))
+	if err := devicestate.Startup(buildInitialDeviceVoltageState(cfg.Wiremap, cfg.InitialDeviceVoltageState)); err != nil {
+		return services, fmt.Errorf("failed to startup initial device states: %v", err)
+	}
 
 	return services, nil
 }
@@ -463,7 +469,10 @@ func (r Runtime) stopInstruments() {
 
 func (r *Runtime) Close() {
 	if r.handlerManager != nil {
-		r.handlerManager.Stop()
+		err := r.handlerManager.Stop()
+		if err != nil {
+			log.Printf("warning: manager stop refused to stop: %v", err)
+		}
 	}
 	if r.logger != nil {
 		r.logger.Close()

@@ -8,14 +8,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/nats-io/nats.go"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/devicestate"
 	measure "github.com/falcon-autotuning/instrument-server/runtime/internal/handlers/measure"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/settingrouter"
-	"github.com/nats-io/nats.go"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
 type DependencySpy struct {
@@ -226,7 +228,7 @@ func TestNewRunHub_ValidationFailure(t *testing.T) {
 instrument-server:
   instruments: []
 `),
-		0644,
+		0o644,
 	)
 	require.NoError(t, err)
 
@@ -344,6 +346,8 @@ type RuntimeCallTracker struct {
 }
 
 func TestNewRuntime_HappyPath(t *testing.T) {
+	devicestate.Close()
+	t.Cleanup(devicestate.Close)
 	tracker := []string{}
 
 	handler := &FakeHandlerManager{}
@@ -429,6 +433,8 @@ func TestNewRuntime_HappyPath(t *testing.T) {
 func TestNewRuntime_AttachedDaemon_StartsMissingInstrument(
 	t *testing.T,
 ) {
+	devicestate.Close()
+	t.Cleanup(devicestate.Close)
 	client := &FakeISSClient{
 		// ISS daemon already exists.
 		status: true,
@@ -523,6 +529,8 @@ func TestNewRuntime_AttachedDaemon_StartsMissingInstrument(
 func TestNewRuntime_AttachedDaemon_DoesNotRestartRunningInstrument(
 	t *testing.T,
 ) {
+	devicestate.Close()
+	t.Cleanup(devicestate.Close)
 	client := &FakeISSClient{
 		// Existing ISS daemon is already alive.
 		status: true,
