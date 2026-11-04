@@ -535,8 +535,9 @@ func (v VariableValue) LuaType() LuaType {
 	case InstrumentTargetArray:
 		return LuaType(daemonv1.LuaTypes_LUA_TYPES_TARGET_ARRAY)
 	case MixedMap:
-		// The protobuf has a mixed-map value but no corresponding LuaTypes
-		// enum. ISS decodes the map from the value when the type is unspecified.
+		// The protobuf has a mixed-map value but no corresponding
+		// LuaTypes enum. ISS decodes the map from the value when the
+		// type is unspecified.
 		return LuaType(daemonv1.LuaTypes_LUA_TYPES_UNSPECIFIED)
 
 	//  NOTE: Eventually revist ISS if MixedArray is necessary
@@ -695,7 +696,11 @@ func toGrpcVariableValue(v VariableValue) (*daemonv1.VariableValue, error) {
 		for key, item := range value {
 			encoded, err := toGrpcVariableValue(item)
 			if err != nil {
-				return nil, fmt.Errorf("map key %q: %w", key, err)
+				return nil, fmt.Errorf(
+					"map key %q: %w",
+					key,
+					err,
+				)
 			}
 			values[key] = encoded
 		}

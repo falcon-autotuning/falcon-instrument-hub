@@ -59,7 +59,10 @@ func TestSerializeDeserialize_RoundTrip(t *testing.T) {
 
 			got, err := deserialize(serialized)
 			if err != nil {
-				t.Fatalf("deserialize() returned error: %v", err)
+				t.Fatalf(
+					"deserialize() returned error: %v",
+					err,
+				)
 			}
 
 			if got == nil {
@@ -133,17 +136,23 @@ func TestSerialize_ValidationErrors(t *testing.T) {
 		{
 			name: "instrument too long",
 			target: Target{
-				Instrument: strings.Repeat("A", maxStringBytes+1),
-				Group:      "analog",
-				Channel:    0,
+				Instrument: strings.Repeat(
+					"A",
+					maxStringBytes+1,
+				),
+				Group:   "analog",
+				Channel: 0,
 			},
 		},
 		{
 			name: "group too long",
 			target: Target{
 				Instrument: "DAQ1",
-				Group:      strings.Repeat("A", maxStringBytes+1),
-				Channel:    0,
+				Group: strings.Repeat(
+					"A",
+					maxStringBytes+1,
+				),
+				Channel: 0,
 			},
 		},
 	}

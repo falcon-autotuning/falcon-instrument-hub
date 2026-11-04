@@ -3,8 +3,9 @@ package testutil
 import (
 	"testing"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/logging"
 )
 
 func TestLogger(t *testing.T) *logging.Logger {

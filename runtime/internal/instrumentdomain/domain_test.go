@@ -28,11 +28,19 @@ func TestSerializeUnserialize_RoundTrip(t *testing.T) {
 		}
 
 		if got.Min != tc.Min {
-			t.Errorf("Min mismatch: got %v, want %v", got.Min, tc.Min)
+			t.Errorf(
+				"Min mismatch: got %v, want %v",
+				got.Min,
+				tc.Min,
+			)
 		}
 
 		if got.Max != tc.Max {
-			t.Errorf("Max mismatch: got %v, want %v", got.Max, tc.Max)
+			t.Errorf(
+				"Max mismatch: got %v, want %v",
+				got.Max,
+				tc.Max,
+			)
 		}
 	}
 }

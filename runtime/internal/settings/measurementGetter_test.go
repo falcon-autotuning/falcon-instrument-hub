@@ -5,14 +5,16 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentcharacteristic"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/dispatcher"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/settingrouter"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
 type mockRunner struct {
@@ -127,7 +129,7 @@ func TestCanGet_MissingMetadata(
 				"get_source_voltage.lua",
 			),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 
@@ -185,7 +187,7 @@ func TestCanGet_Success(
 				"get_source_voltage.lua",
 			),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 
@@ -296,7 +298,9 @@ func TestGet_Success(
 							{
 								Unit: "V",
 								Value: instrumentserver.VariableValue{
-									Value: float64(7),
+									Value: float64(
+										7,
+									),
 								},
 							},
 						},

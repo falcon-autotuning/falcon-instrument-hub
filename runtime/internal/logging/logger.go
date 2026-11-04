@@ -64,7 +64,10 @@ func NewLogger(outputPath string) (*Logger, error) {
 }
 
 // NewLoggerWithOptions creates a logger with optional writer diagnostics.
-func NewLoggerWithOptions(outputPath string, options LoggerOptions) (*Logger, error) {
+func NewLoggerWithOptions(
+	outputPath string,
+	options LoggerOptions,
+) (*Logger, error) {
 	// Create log file with timestamp
 	timestamp := time.Now().Format("2006-01-02_15-04-05")
 	filename := fmt.Sprintf("falcon-runtime_%s.log", timestamp)
@@ -78,8 +81,11 @@ func NewLoggerWithOptions(outputPath string, options LoggerOptions) (*Logger, er
 	logger := &Logger{
 		file:     file,
 		filePath: filePath,
-		logQueue: make(chan LogEntry, 10000), // Large buffer for async logging
-		done:     make(chan struct{}),
+		logQueue: make(
+			chan LogEntry,
+			10000,
+		), // Large buffer for async logging
+		done: make(chan struct{}),
 	}
 	if options.Diagnostics {
 		logger.diagnosticWriter = options.DiagnosticWriter
@@ -106,7 +112,7 @@ func NewLoggerWithOptions(outputPath string, options LoggerOptions) (*Logger, er
 	return logger, nil
 }
 
-func (l *Logger) diagnosticf(format string, args ...interface{}) {
+func (l *Logger) diagnosticf(format string, args ...any) {
 	if l.diagnosticWriter != nil {
 		fmt.Fprintf(l.diagnosticWriter, format, args...)
 	}
@@ -133,7 +139,8 @@ func (l *Logger) asyncWriter() {
 	var stringBuilder strings.Builder
 	stringBuilder.Grow(batchBytes * 4)
 
-	// Internal diagnostics use the opt-in output, independently of file logs.
+	// Internal diagnostics use the opt-in output, independently of file
+	// logs.
 	l.diagnosticf(
 		"[LOGGER_DEBUG] AsyncWriter started at %s\n",
 		time.Now().Format(TimeFormat),
@@ -149,7 +156,8 @@ func (l *Logger) asyncWriter() {
 			now := time.Now()
 
 			// Log detailed stats every 10 ticks (500ms)
-			if tickerCount%10 == 0 || now.Sub(lastStatsTime) > 5*time.Second {
+			if tickerCount%10 == 0 ||
+				now.Sub(lastStatsTime) > 5*time.Second {
 				queueLen := len(l.logQueue)
 				l.diagnosticf(
 					"[LOGGER_DEBUG] Tick #%d, queue len: %d, time: %s\n",
@@ -170,10 +178,16 @@ func (l *Logger) asyncWriter() {
 			}
 
 			// Every 50ms, drain the entire queue and write to file
-			l.drainQueueAndWrite(&stringBuilder, batchBytes, tickerCount)
+			l.drainQueueAndWrite(
+				&stringBuilder,
+				batchBytes,
+				tickerCount,
+			)
 
 		case <-l.done:
-			l.diagnosticf("[LOGGER_DEBUG] Shutdown signal received\n")
+			l.diagnosticf(
+				"[LOGGER_DEBUG] Shutdown signal received\n",
+			)
 			// Shutdown signal - drain everything and exit
 			l.drainQueueAndWrite(&stringBuilder, batchBytes, -1)
 
@@ -206,8 +220,10 @@ func (l *Logger) drainQueueAndWrite(
 			if !ok {
 				// Channel closed
 				if builder.Len() > 0 {
-					l.writeStringToFile(builder.String(), tickNumber)
-					writeCount++
+					l.writeStringToFile(
+						builder.String(),
+						tickNumber,
+					)
 					builder.Reset()
 				}
 				return
@@ -219,7 +235,10 @@ func (l *Logger) drainQueueAndWrite(
 			entriesProcessed++
 
 			if builder.Len() >= batchBytes {
-				l.writeStringToFile(builder.String(), tickNumber)
+				l.writeStringToFile(
+					builder.String(),
+					tickNumber,
+				)
 				writeCount++
 				builder.Reset()
 			}
@@ -313,7 +332,11 @@ func (l *Logger) writeStringToFile(content string, tickNumber int) {
 		)
 		return
 	} else if stat.Size() > 100*1024*1024 { // 100MB
-		fmt.Fprintf(os.Stderr, "[LOGGER_WARNING] Log file getting large: %d bytes\n", stat.Size())
+		fmt.Fprintf(
+			os.Stderr,
+			"[LOGGER_WARNING] Log file getting large: %d bytes\n",
+			stat.Size(),
+		)
 	}
 
 	// Write the entire string at once
@@ -499,10 +522,16 @@ func (l *Logger) Close() error {
 			"INFO",
 			"SYSTEM",
 			"Logger shutting down")
-		l.file.WriteString(shutdownMsg)
-		l.file.Sync()
+		_, err := l.file.WriteString(shutdownMsg)
+		if err != nil {
+			return err
+		}
+		err = l.file.Sync()
+		if err != nil {
+			return err
+		}
 
-		err := l.file.Close()
+		err = l.file.Close()
 		l.file = nil
 		return err
 	}

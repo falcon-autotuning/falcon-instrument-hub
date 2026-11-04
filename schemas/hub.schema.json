@@ -92,7 +92,7 @@
         },
         "initial-voltage-state": {
           "$ref": "#/$defs/VoltageStates",
-          "description": "Initial Voltage state to allow for connecting to running devices without shocking. defaults to 0V"
+          "description": "Initial Voltage state to allow for connecting to running devices\nwithout shocking. defaults to 0V"
         },
         "nats": {
           "$ref": "#/$defs/NatsConfig",
@@ -180,7 +180,7 @@
         },
         "autostart": {
           "type": "boolean",
-          "description": "AutoStart indicates if the hub owns the ISS or if it is persisiting in the background. If the hub owns the ISS then it is responsible for shutting it down"
+          "description": "AutoStart indicates if the hub owns the ISS or if it is persisiting\nin the background. If the hub owns the ISS then it is responsible for\nshutting it down"
         },
         "instruments": {
           "items": {

@@ -70,7 +70,7 @@ func TestValidationReport_Corrupted(t *testing.T) {
 func TestOpen_Close(t *testing.T) {
 	dir := t.TempDir()
 
-	mgr, err := Open(
+	mgr, _ := Open(
 		filepath.Join(dir, "catalog.sqlite"),
 		filepath.Join(dir, "hdf5"),
 		"owner",
@@ -78,7 +78,7 @@ func TestOpen_Close(t *testing.T) {
 
 	var version int
 
-	err = mgr.db.QueryRow(
+	err := mgr.db.QueryRow(
 		"PRAGMA user_version",
 	).Scan(&version)
 

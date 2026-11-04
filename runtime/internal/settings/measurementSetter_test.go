@@ -8,17 +8,19 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/access"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrument"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/instrumentcharacteristic"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/porttype"
 	"github.com/falcon-autotuning/falcon-core-libs/go/falcon-core/instrument-interfaces/names/scope"
+
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/dispatcher"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/falconcore"
 	"github.com/falcon-autotuning/instrument-server/runtime/internal/instrumentserver"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
 func testSetterPort() falconcore.InstrumentPort {
@@ -133,7 +135,9 @@ func TestCanSet_UnsupportedCharacteristic(
 	s := NewMeasurementCharacteristicSetter()
 
 	port := testSetterPort()
-	port.Characteristic = instrumentcharacteristic.InstrumentCharacteristic(999)
+	port.Characteristic = instrumentcharacteristic.InstrumentCharacteristic(
+		999,
+	)
 
 	assert.False(
 		t,
@@ -178,7 +182,7 @@ func TestCanSet_ScriptIsDirectory(
 		t,
 		os.MkdirAll(
 			filepath.Join(tmpDir, def.Script),
-			0755,
+			0o755,
 		),
 	)
 
@@ -210,7 +214,7 @@ func TestCanSet_Success(
 		os.WriteFile(
 			filepath.Join(tmpDir, def.Script),
 			[]byte("-- test"),
-			0600,
+			0o600,
 		),
 	)
 
@@ -231,7 +235,9 @@ func TestSet_UnsupportedCharacteristic(
 	s := NewMeasurementCharacteristicSetter()
 
 	port := testSetterPort()
-	port.Characteristic = instrumentcharacteristic.InstrumentCharacteristic(999)
+	port.Characteristic = instrumentcharacteristic.InstrumentCharacteristic(
+		999,
+	)
 
 	err := s.Set(
 		port,

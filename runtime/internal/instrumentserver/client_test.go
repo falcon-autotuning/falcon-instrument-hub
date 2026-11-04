@@ -8,10 +8,12 @@ import (
 	"testing"
 	"time"
 
-	daemonv1 "github.com/falcon-autotuning/instrument-server/runtime/internal/issproto/instserver/daemon/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+
+	daemonv1 "github.com/falcon-autotuning/instrument-server/runtime/internal/issproto/instserver/daemon/v1"
 )
 
 func TestLoadMeasurementTimeout_ValidEnv(t *testing.T) {
@@ -25,20 +27,23 @@ func TestLoadMeasurementTimeout_ValidEnv(t *testing.T) {
 }
 
 func TestBuildMeasureJobRequestNestedMap(t *testing.T) {
-	req, err := buildMeasureJobRequest("measure_get_set.lua", []MeasureVariable{{
-		Name: "setVoltages",
-		Value: VariableValue{Value: MixedMap{
-			"Source/analog/1": {Value: 1.25},
-		}},
-	}, {
-		Name: "setVoltageDomains",
-		Value: VariableValue{Value: MixedMap{
-			"Source/analog/1": {Value: MixedMap{
-				"min": {Value: 0.0},
-				"max": {Value: 1.0},
+	req, err := buildMeasureJobRequest(
+		"measure_get_set.lua",
+		[]MeasureVariable{{
+			Name: "setVoltages",
+			Value: VariableValue{Value: MixedMap{
+				"Source/analog/1": {Value: 1.25},
+			}},
+		}, {
+			Name: "setVoltageDomains",
+			Value: VariableValue{Value: MixedMap{
+				"Source/analog/1": {Value: MixedMap{
+					"min": {Value: 0.0},
+					"max": {Value: 1.0},
+				}},
 			}},
 		}},
-	}})
+	)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,10 +51,16 @@ func TestBuildMeasureJobRequestNestedMap(t *testing.T) {
 		t.Fatalf("voltage map = %v", req.Globals.Map["setVoltages"])
 	}
 	if req.Globals.Map["setVoltageDomains"].GetMMap().GetValues()["Source/analog/1"].GetMMap().GetValues()["max"].GetD() != 1 {
-		t.Fatalf("nested domain = %v", req.Globals.Map["setVoltageDomains"])
+		t.Fatalf(
+			"nested domain = %v",
+			req.Globals.Map["setVoltageDomains"],
+		)
 	}
 	if req.TypeManifest.Parameters[0].Type != daemonv1.LuaTypes_LUA_TYPES_UNSPECIFIED {
-		t.Fatalf("map manifest type = %v", req.TypeManifest.Parameters[0].Type)
+		t.Fatalf(
+			"map manifest type = %v",
+			req.TypeManifest.Parameters[0].Type,
+		)
 	}
 }
 
@@ -496,14 +507,18 @@ func TestVariableValueLuaType(t *testing.T) {
 			in: VariableValue{
 				Value: DataBufferArray{"buf1"},
 			},
-			want: LuaType(daemonv1.LuaTypes_LUA_TYPES_DATA_BUFFER_ARRAY),
+			want: LuaType(
+				daemonv1.LuaTypes_LUA_TYPES_DATA_BUFFER_ARRAY,
+			),
 		},
 		{
 			name: "call stack array",
 			in: VariableValue{
 				Value: CallStackArray{"stack1"},
 			},
-			want: LuaType(daemonv1.LuaTypes_LUA_TYPES_CALL_STACK_ARRAY),
+			want: LuaType(
+				daemonv1.LuaTypes_LUA_TYPES_CALL_STACK_ARRAY,
+			),
 		},
 	}
 
@@ -1194,7 +1209,10 @@ func TestBuildMeasureJobRequest_CallStack(t *testing.T) {
 		t.Fatalf("serialized CallStack = %q", got)
 	}
 	if len(req.GetTypeManifest().GetParameters()) != 1 {
-		t.Fatalf("parameter count = %d", len(req.GetTypeManifest().GetParameters()))
+		t.Fatalf(
+			"parameter count = %d",
+			len(req.GetTypeManifest().GetParameters()),
+		)
 	}
 	if got := req.GetTypeManifest().GetParameters()[0].GetType(); got != daemonv1.LuaTypes_LUA_TYPES_CALL_STACK {
 		t.Fatalf("manifest type = %s", got)

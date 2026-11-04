@@ -7,9 +7,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/nats-io/nats.go"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 )
 
 // NATSManager handles NATS server and connection management
@@ -34,9 +35,15 @@ func NewNATSManager(conf *config.NatsConfig) (*NATSManager, error) {
 
 	// Start embedded NATS server
 	log.Printf("Starting embedded NATS server...")
-	natsServer, conn, finalNatsURL, err = startEmbeddedNATS(conf.Host, conf.Port)
+	natsServer, conn, finalNatsURL, err = startEmbeddedNATS(
+		conf.Host,
+		conf.Port,
+	)
 	if err != nil {
-		return nil, fmt.Errorf("failed to start embedded NATS server: %w", err)
+		return nil, fmt.Errorf(
+			"failed to start embedded NATS server: %w",
+			err,
+		)
 	}
 
 	return &NATSManager{
@@ -74,7 +81,10 @@ func (nm *NATSManager) Close() {
 }
 
 // startEmbeddedNATS starts an embedded NATS server
-func startEmbeddedNATS(host string, port int) (*server.Server, *nats.Conn, string, error) {
+func startEmbeddedNATS(
+	host string,
+	port int,
+) (*server.Server, *nats.Conn, string, error) {
 	storeDir, err := os.MkdirTemp("", "nats-*")
 	if err != nil {
 		return nil, nil, "", err
@@ -85,14 +95,18 @@ func startEmbeddedNATS(host string, port int) (*server.Server, *nats.Conn, strin
 		Port:      port,
 		JetStream: true,
 		StoreDir:  storeDir,
-		// Let the hub handle signals and drain database writes before exiting.
+		// Let the hub handle signals and drain database writes before
+		// exiting.
 		NoSigs: true,
 	}
 
 	// Start the server
 	natsServer, err := server.NewServer(opts)
 	if err != nil {
-		return nil, nil, "", fmt.Errorf("failed to create NATS server: %w", err)
+		return nil, nil, "", fmt.Errorf(
+			"failed to create NATS server: %w",
+			err,
+		)
 	}
 
 	// Start the server in a goroutine
@@ -100,7 +114,9 @@ func startEmbeddedNATS(host string, port int) (*server.Server, *nats.Conn, strin
 
 	// Wait for server to be ready
 	if !natsServer.ReadyForConnections(5 * time.Second) {
-		return nil, nil, "", fmt.Errorf("NATS server failed to start within timeout")
+		return nil, nil, "", fmt.Errorf(
+			"NATS server failed to start within timeout",
+		)
 	}
 
 	// Connect to the embedded server
@@ -108,16 +124,24 @@ func startEmbeddedNATS(host string, port int) (*server.Server, *nats.Conn, strin
 	natsConn, err := nats.Connect(natsURL)
 	if err != nil {
 		natsServer.Shutdown()
-		return nil, nil, "", fmt.Errorf("failed to connect to embedded NATS server: %w", err)
+		return nil, nil, "", fmt.Errorf(
+			"failed to connect to embedded NATS server: %w",
+			err,
+		)
 	}
 
-	log.Printf("Embedded NATS server started at host:%s on port:%d", host, port)
+	log.Printf(
+		"Embedded NATS server started at host:%s on port:%d",
+		host,
+		port,
+	)
 	return natsServer, natsConn, natsURL, nil
 }
 
 // findAvailablePort finds an available port for the NATS server
 func findAvailablePort() int {
-	// Simple approach: try a range of ports starting from 4222 (default NATS port)
+	// Simple approach: try a range of ports starting from 4222 (default
+	// NATS port)
 	for port := 4222; port < 4300; port++ {
 		if isPortAvailable(port) {
 			return port

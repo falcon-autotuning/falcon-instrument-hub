@@ -273,7 +273,7 @@ func TestValidate_OrphanFile(
 
 	require.NoError(
 		t,
-		os.MkdirAll(nowPath, 0755),
+		os.MkdirAll(nowPath, 0o755),
 	)
 
 	orphan := filepath.Join(
@@ -286,7 +286,7 @@ func TestValidate_OrphanFile(
 		os.WriteFile(
 			orphan,
 			[]byte("orphan"),
-			0644,
+			0o644,
 		),
 	)
 
@@ -314,7 +314,7 @@ func TestValidate_BadFile(
 		os.WriteFile(
 			badFile,
 			[]byte("not hdf5"),
-			0644,
+			0o644,
 		),
 	)
 

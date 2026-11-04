@@ -5,9 +5,10 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/falcon-autotuning/instrument-server/runtime/internal/config"
 )
 
 func TestNewNATSManager_Defaults(

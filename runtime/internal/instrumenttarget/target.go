@@ -87,8 +87,12 @@ func deserialize(raw string) (*Target, error) {
 	defer C.instrument_target_free(target)
 
 	return &Target{
-		Instrument: C.GoString(C.instrument_target_get_instrument_name(target)),
-		Group:      C.GoString(C.instrument_target_get_channel_group(target)),
-		Channel:    int(C.instrument_target_get_channel(target)),
+		Instrument: C.GoString(
+			C.instrument_target_get_instrument_name(target),
+		),
+		Group: C.GoString(
+			C.instrument_target_get_channel_group(target),
+		),
+		Channel: int(C.instrument_target_get_channel(target)),
 	}, nil
 }

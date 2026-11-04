@@ -53,7 +53,7 @@ func Open(
 	hdf5Directory string,
 	ownerName string,
 ) (*Manager, error) {
-	if err := os.MkdirAll(hdf5Directory, 0755); err != nil {
+	if err := os.MkdirAll(hdf5Directory, 0o755); err != nil {
 		return nil, err
 	}
 	absHDF5, err := filepath.Abs(hdf5Directory)
@@ -70,7 +70,7 @@ func Open(
 		absCatalog = filepath.Join(absCatalog, "measurement.db")
 	}
 
-	if err := os.MkdirAll(filepath.Dir(absCatalog), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(absCatalog), 0o755); err != nil {
 		return nil, err
 	}
 
@@ -181,7 +181,7 @@ func (m *Manager) buildHDF5Path(
 		day,
 	)
 
-	if err := os.MkdirAll(dir, 0755); err != nil {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
 
