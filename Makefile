@@ -59,9 +59,31 @@ endif
 	cmake --build --preset $(PRESET) 
 
 
+GO_TEST_PKGS := \
+	./cmd \
+	./internal/instrumentserver \
+	./internal/databuffer \
+	./internal/config \
+	./internal/handlers/device_config \
+	./internal/handlers/devicestate \
+	./internal/interpreter \
+	./internal/handlers/measure \
+	./internal/handlers \
+	./internal/instrumentdomain \
+	./internal/instrumenttarget \
+	./internal/settingrouter \
+	./internal/handlers/setting \
+	./internal/devicestate \
+	./internal/falconcore \
+	./internal/measurementdb \
+	./internal/dispatcher \
+	./internal/settings \
+	./internal/networking \
+	./internal/cartesianmeasure
+
 test: build
 	@echo "Running tests for $(PRESET)..."
-	cd runtime && $(GO_ENV) go test -tags cgo,falcon_core ./...
+	cd runtime && $(GO_ENV) go test -v -coverprofile=coverage.out -tags cgo,falcon_core $(GO_TEST_PKGS)
 	ctest --preset $(PRESET) -V
 
 test-cmd: build

@@ -1685,3 +1685,65 @@ api_ref: %s
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "unable to find API parameter")
 }
+
+func TestBuildPortLibrary_RealConfig(t *testing.T) {
+	cfg, err := LoadConfig("testdata/hub.yaml")
+	require.NoError(t, err)
+
+	err = Validate(cfg)
+	require.NoError(t, err)
+
+	ports, err := BuildPortLibrary(
+		cfg.InstrumentServer.Instruments,
+	)
+
+	require.NoError(t, err)
+	require.NotEmpty(t, ports)
+}
+
+func TestResolveChannelIOConfig(t *testing.T) {
+	configs := map[string]IoConfig{
+		"measured_voltage": {
+			TransformedUnit: "V",
+			Scale:           1,
+		},
+		"source5_measured_voltage": {
+			TransformedUnit: "nA",
+			Scale:           1,
+		},
+	}
+
+	io := IoType{
+		Name:   "measured_voltage",
+		Suffix: "measured_voltage",
+		Unit:   "V",
+	}
+
+	channel5 := resolveChannelIOConfig(
+		configs,
+		"source",
+		5,
+		io,
+	)
+
+	if channel5.TransformedUnit != "nA" {
+		t.Fatalf(
+			"channel 5 unit = %q, want nA",
+			channel5.TransformedUnit,
+		)
+	}
+
+	channel4 := resolveChannelIOConfig(
+		configs,
+		"source",
+		4,
+		io,
+	)
+
+	if channel4.TransformedUnit != "V" {
+		t.Fatalf(
+			"channel 4 unit = %q, want V",
+			channel4.TransformedUnit,
+		)
+	}
+}

@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO falcon-autotuning/instrument-script-server
     REF v${VERSION}
-    SHA512 86e9265a921e8b3541c9cf856466a09e4503814a0ab79ae709adb8844129a54cfaef94cfc5801a3982cb5987f7f8874770b2ee4bd0af4b8194ea9a988a155ba9
+    SHA512 ef690efac27858c0d23d505cb1a4425a006d0299f51f827c4159b55f90cd78de93fba4aa26a3339f35736fac2819b439df4967901062a63b1aea4f634679835a
 )
 
 vcpkg_cmake_configure(

@@ -425,6 +425,30 @@ func getUnitMatchingCharacteristic(
 	return unit, nil
 }
 
+func resolveChannelIOConfig(
+	configs map[string]IoConfig,
+	groupName string,
+	channel int,
+	io IoType,
+) IoConfig {
+	expandedName := fmt.Sprintf(
+		"%s%d_%s",
+		groupName,
+		channel,
+		io.Suffix,
+	)
+
+	if cfg, ok := configs[expandedName]; ok {
+		return cfg
+	}
+
+	if cfg, ok := configs[io.Name]; ok {
+		return cfg
+	}
+
+	return IoConfig{}
+}
+
 // BuildPortLibrary expands each channel-group IO definition in the parsed
 // instrument APIs into one PortEntry per channel.
 func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
@@ -491,7 +515,12 @@ func BuildPortLibrary(instruments []InstrumentConfig) (PortLibrary, error) {
 						group.Name,
 						channel,
 						io,
-						config.IOconfig[io.Name],
+						resolveChannelIOConfig(
+							config.IOconfig,
+							group.Name,
+							channel,
+							io,
+						),
 						fmt.Sprintf(
 							"instrument %q channel group %q",
 							config.Name,

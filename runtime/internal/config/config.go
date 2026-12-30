@@ -254,6 +254,7 @@ var ValidCharacteristics = map[instrument.Instrument]CharacteristicSet{
 		instrumentcharacteristic.InstrumentCharacteristicMinSourceVoltage:    {},
 		instrumentcharacteristic.InstrumentCharacteristicMaxVoltageRampSlope: {},
 		instrumentcharacteristic.InstrumentCharacteristicMinVoltageRampSlope: {},
+		instrumentcharacteristic.InstrumentCharacteristicNumberOfSamples:     {},
 	},
 
 	instrument.VoltageSource: {
