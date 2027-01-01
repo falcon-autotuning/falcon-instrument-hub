@@ -1,0 +1,242 @@
+wiremap:
+  - name: "AC0"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 13
+  - name: "AC1"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 23
+  - name: "AC2"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 7
+  - name: "AC3"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 13
+  - name: "P0"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 12
+  - name: "P1"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 18
+  - name: "P2"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 17
+  - name: "P20"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 22
+  - name: "B0"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 5
+  - name: "B1"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 6
+  - name: "B2"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 9
+  - name: "B3"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 2
+  - name: "B20"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 14
+  - name: "B21"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 21
+  - name: "S0"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 7
+  - name: "S1"
+    instrument:
+      name: "MIODAQ"
+      channel_group: "ai"
+      index: 0
+  - name: "S2"
+    instrument:
+      name: "MIODAQ"
+      channel_group: "ai"
+      index: 1
+  - name: "S3"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 11
+  - name: "SG1"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 8
+  - name: "CG0a"
+    instrument:
+      name: "QDAC-TOP"
+      channel_group: "source"
+      index: 10
+  - name: "CG0b"
+    instrument:
+      name: "QDAC-BOT"
+      channel_group: "source"
+      index: 10
+quantum-dot-config: "testdata/device.yaml"
+initial-voltage-state:
+  - voltage: 0
+    name: "AC0"
+    unit: 0
+  - voltage: 0
+    name: "AC1"
+    unit: 0
+  - voltage: 0
+    name: "AC2"
+    unit: 0
+  - voltage: 0
+    name: "AC3"
+    unit: 0
+  - voltage: 0
+    name: "S0"
+    unit: 0
+  - voltage: 0
+    name: "S3"
+    unit: 0
+  - voltage: 0
+    name: "P0"
+    unit: 0
+  - voltage: 0
+    name: "P1"
+    unit: 0
+  - voltage: 0
+    name: "P2"
+    unit: 0
+  - voltage: 0
+    name: "P20"
+    unit: 0
+  - voltage: 0
+    name: "B0"
+    unit: 0
+  - voltage: 0
+    name: "B1"
+    unit: 0
+  - voltage: 0
+    name: "B2"
+    unit: 0
+  - voltage: 0
+    name: "B3"
+    unit: 0
+  - voltage: 0
+    name: "B20"
+    unit: 0
+  - voltage: 0
+    name: "B21"
+    unit: 0
+  - voltage: 0
+    name: "SG1"
+    unit: 0
+  - voltage: 0
+    name: "CG0a"
+    unit: 0
+  - voltage: 0
+    name: "CG0b"
+    unit: 0
+nats:
+  host: 127.0.0.1
+  port: 8545
+database:
+  local-database: "Database"
+  owner: "test"
+  local-cache: ""
+working-directory: "testdata/logs"
+user-measurement-luas: "testdata/hub_scripts"
+instrument-server:
+  rpc-port: 8555
+  autostart: true
+  instruments:
+    - config: "testdata/my-qdac-top-named.yaml"
+      plugin: "testdata/visa_plugin.so"
+      type: "dc_voltage_source"
+      characteristics:
+        - identifier: source_voltage
+          readCommand:
+            command: GET_VOLTAGE_HIGH
+          writeCommand:
+            command: SET_VOLTAGE_HIGH
+        - identifier: max_source_voltage
+          readCommand:
+            reducer: max
+            parameterName: coarse_voltage
+        - identifier: min_source_voltage
+          readCommand:
+            reducer: min
+            parameterName: coarse_voltage
+    - config: "testdata/my-qdac-bot-named.yaml"
+      plugin: "testdata/visa_plugin.so"
+      type: "dc_voltage_source"
+      characteristics:
+        - identifier: source_voltage
+          readCommand:
+            command: GET_VOLTAGE_HIGH
+          writeCommand:
+            command: SET_VOLTAGE_HIGH
+        - identifier: max_source_voltage
+          readCommand:
+            reducer: max
+            parameterName: coarse_voltage
+        - identifier: min_source_voltage
+          readCommand:
+            reducer: min
+            parameterName: coarse_voltage
+    - config: "testdata/my-mioDAQ6451-named.yaml"
+      plugin: "testdata/mioDAQ6451_plugin.so"
+      type: "amnmeter"
+      characteristics:
+        - identifier: number_of_samples
+          readCommand:
+            command: GET_NUM_POINTS
+          writeCommand:
+            command: CONFIGURE_MEASUREMENT
+        - identifier: sample_rate
+          readCommand:
+            command: GET_SAMPLE_RATE
+          writeCommand:
+            command: CONFIGURE_MEASUREMENT
+        - identifier: min_number_of_samples
+          readCommand:
+            reducer: min
+            parameterName: num_points
+        - identifier: max_number_of_samples
+          readCommand:
+            reducer: max
+            parameterName: num_points
+        - identifier: min_sample_rate
+          readCommand:
+            reducer: min
+            parameterName: sample_rate
+        - identifier: max_sample_rate
+          readCommand:
+            reducer: max
+            parameterName: sample_rate

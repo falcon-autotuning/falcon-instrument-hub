@@ -3,6 +3,7 @@
 package measurementdb
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -39,11 +40,15 @@ func testDatabaseEntry() falconcore.DatabaseEntry {
 					InstrumentPort: falconcore.InstrumentPort{
 						DefaultName:    "P1",
 						InstrumentName: "DAC1",
+						PseudoName: falconcore.Connection{
+							Name: "P1",
+							Type: falconcore.PlungerGate,
+						},
 						InstrumentType: instrument.Amnmeter,
 						Description:    "test",
 						Unit:           falconcore.Volt,
 						Access:         access.Readwrite,
-						Scope:          scope.Global,
+						Scope:          scope.Local,
 						Characteristic: instrumentcharacteristic.InstrumentCharacteristicNone,
 						PortType:       porttype.PortTypeKnob,
 					},
@@ -60,11 +65,15 @@ func testDatabaseEntry() falconcore.DatabaseEntry {
 					InstrumentPort: falconcore.InstrumentPort{
 						DefaultName:    "P3",
 						InstrumentName: "DAC1",
+						PseudoName: falconcore.Connection{
+							Name: "P3",
+							Type: falconcore.PlungerGate,
+						},
 						InstrumentType: instrument.Amnmeter,
 						Description:    "test",
 						Unit:           falconcore.Volt,
 						Access:         access.Readwrite,
-						Scope:          scope.Global,
+						Scope:          scope.Local,
 						Characteristic: instrumentcharacteristic.InstrumentCharacteristicNone,
 						PortType:       porttype.PortTypeKnob,
 					},
@@ -75,6 +84,14 @@ func testDatabaseEntry() falconcore.DatabaseEntry {
 						GreaterBoundContained: false,
 					},
 				},
+			},
+		},
+		Increasing: falconcore.Increasing{
+			{
+				"P1": true,
+			},
+			{
+				"P3": false,
 			},
 		},
 
@@ -167,4 +184,113 @@ func TestHDF5Store_WriteRead_RoundTrip(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Equal(t, expected, actual)
+}
+
+func TestHDF5Store_PreservesIncreasingDirections(
+	t *testing.T,
+) {
+	store := NewHDF5Store()
+
+	expected := testDatabaseEntry()
+
+	expected.Increasing = falconcore.Increasing{
+		{
+			"P1": false,
+		},
+		{
+			"P3": true,
+		},
+	}
+
+	path := filepath.Join(
+		t.TempDir(),
+		"directions.h5",
+	)
+
+	require.NoError(
+		t,
+		store.Write(path, expected),
+	)
+
+	actual, err := store.Read(path)
+
+	require.NoError(t, err)
+
+	assert.Equal(
+		t,
+		expected.Increasing,
+		actual.Increasing,
+	)
+}
+
+func TestHDF5Store_Write_MissingIncreasing(
+	t *testing.T,
+) {
+	store := NewHDF5Store()
+
+	entry := testDatabaseEntry()
+
+	entry.Increasing = nil
+
+	path := filepath.Join(
+		t.TempDir(),
+		"missing-increasing.h5",
+	)
+
+	err := store.Write(path, entry)
+
+	require.Error(t, err)
+
+	assert.Contains(
+		t,
+		err.Error(),
+		"increasing axis count",
+	)
+
+	_, statErr := os.Stat(path)
+
+	assert.True(
+		t,
+		os.IsNotExist(statErr),
+	)
+}
+
+func TestManager_Insert_PreservesIncreasing(
+	t *testing.T,
+) {
+	manager := newTestManager(t)
+	defer manager.Close()
+
+	entry := testDatabaseEntry()
+
+	entry.Increasing = falconcore.Increasing{
+		{"P1": true},
+		{"P3": false},
+	}
+
+	inserted, err := manager.Insert(
+		InsertEntry{
+			CoreEntry: CoreEntry{
+				RunID:           "run1",
+				MeasurementID:   "direction-test",
+				MeasurementName: "Direction Test",
+			},
+			Shape: []int{2, 2},
+		},
+		entry,
+	)
+
+	require.NoError(t, err)
+
+	loaded, err := manager.hdf5Store.Read(
+		inserted.FilePath,
+	)
+
+	require.NoError(t, err)
+
+	assert.Equal(
+		t,
+		entry.Increasing,
+		loaded.Increasing,
+	)
 }

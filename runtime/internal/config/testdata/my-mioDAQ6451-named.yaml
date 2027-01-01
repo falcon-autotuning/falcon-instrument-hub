@@ -1,0 +1,19 @@
+name: MIODAQ
+api_ref: MIODAQ6451.yaml
+io_config:
+  ai0_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  ai1_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  ai2_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  ai3_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1

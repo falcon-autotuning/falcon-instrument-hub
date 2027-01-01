@@ -1,0 +1,783 @@
+name: QDAC_BOT
+api_ref: "qdac.yaml"
+connection:
+  address: "ASRL34::INSTR"
+  baudrate: 460800
+  custom: '{"term":"\n","arg_d":",","arr_d":"$$","acks":"ON"}'
+io_config:
+  low_val:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  high_val:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source1_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source1_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source1_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source2_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source2_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source2_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source3_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source3_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source3_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source4_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source4_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source4_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source5_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source5_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source5_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source6_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source6_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source6_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source7_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source7_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source7_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source8_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source8_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source8_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source9_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source9_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source9_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source10_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source10_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source10_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source11_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source11_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source11_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source12_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source12_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source12_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source13_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source13_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source13_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source14_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source14_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source14_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source15_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source15_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source15_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source16_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source16_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source16_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source17_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source17_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source17_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source18_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source18_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source18_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source19_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source19_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source19_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source20_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source20_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source20_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source21_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source21_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source21_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source22_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source22_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source22_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source23_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source23_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source23_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_fine_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_coarse_voltage:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_coarse_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source24_fine_current:
+    transformed-unit: μA
+    offset: 0
+    scale: 1
+  source24_amplitude_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_amplitude_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_offset_fine:
+    transformed-unit: V
+    offset: 0
+    scale: 1
+  source24_offset_coarse:
+    transformed-unit: V
+    offset: 0
+    scale: 1

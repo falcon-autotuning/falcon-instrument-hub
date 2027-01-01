@@ -275,8 +275,19 @@ func (h *CartesianMeasurementHandler) Handle(
 		id,
 	)
 	if err != nil {
-		h.logger.Error(h.Name(), fmt.Sprintf("build plan failed: %v", err))
-		return MeasurementResponse{}, err
+		h.logger.Error(
+			h.Name(),
+			fmt.Sprintf(
+				"[MEASUREMENT %s] BuildInsertEntry FAILED: %v",
+				id,
+				err,
+			),
+		)
+
+		return MeasurementResponse{}, fmt.Errorf(
+			"build insert entry: %w",
+			err,
+		)
 	}
 	databaseEntry, err := h.BuildDatabaseEntry(
 		&req,
@@ -287,13 +298,45 @@ func (h *CartesianMeasurementHandler) Handle(
 		id,
 	)
 	if err != nil {
-		h.logger.Error(h.Name(), fmt.Sprintf("build database entry failed: %v", err))
-		return MeasurementResponse{}, err
+		h.logger.Error(
+			h.Name(),
+			fmt.Sprintf(
+				"[MEASUREMENT %s] BuildDatabaseEntry FAILED: %v",
+				id,
+				err,
+			),
+		)
+
+		return MeasurementResponse{}, fmt.Errorf(
+			"build database entry: %w",
+			err,
+		)
 	}
+
 	if err := recorder.Insert(insertEntry, databaseEntry); err != nil {
-		h.logger.Error(h.Name(), "database insertion failed")
-		return MeasurementResponse{}, err
+		h.logger.Error(
+			h.Name(),
+			fmt.Sprintf(
+				"[MEASUREMENT %s] DATABASE INSERT FAILED: %v",
+				id,
+				err,
+			),
+		)
+
+		return MeasurementResponse{}, fmt.Errorf(
+			"insert measurement %s: %w",
+			id,
+			err,
+		)
 	}
+
+	h.logger.Warn(
+		h.Name(),
+		fmt.Sprintf(
+			"[MEASUREMENT %s] recorder.Insert() returned successfully",
+			id,
+		),
+	)
 
 	return BuildMeasurementResponse(databaseEntry.Ranges, id), nil
 }

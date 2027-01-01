@@ -33,6 +33,12 @@ func (i Increasing) NewFalconIncreasing() (
 		out = append(out, m)
 	}
 
+	defer func() {
+		for _, m := range out {
+			_ = m.Close()
+		}
+	}()
+
 	return axesmapstringbool.New(out)
 }
 

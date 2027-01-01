@@ -17,11 +17,15 @@ func testDatabaseLabelledDomain() LabelledDomain {
 		InstrumentPort: InstrumentPort{
 			DefaultName:    "P1",
 			InstrumentName: "DAC1",
+			PseudoName: Connection{
+				Name: "P1",
+				Type: PlungerGate,
+			},
 			InstrumentType: instrument.Amnmeter,
 			Description:    "test",
 			Unit:           Volt,
 			Access:         access.Readwrite,
-			Scope:          scope.Global,
+			Scope:          scope.Local,
 			Characteristic: instrumentcharacteristic.InstrumentCharacteristicNone,
 			PortType:       porttype.PortTypeKnob,
 		},
@@ -65,6 +69,11 @@ func testDatabaseEntry() DatabaseEntry {
 					Data:  []float64{1, 2},
 					Shape: []int{2},
 				},
+			},
+		},
+		Increasing: Increasing{
+			{
+				"P1": true,
 			},
 		},
 
@@ -130,6 +139,45 @@ func TestDatabaseEntry_NewFalconDatabaseEntry_DomainLabelsError(
 	assert.Nil(t, handle)
 }
 
+func TestDatabaseEntry_MissingIncreasing(t *testing.T) {
+	entry := testDatabaseEntry()
+
+	entry.Increasing = nil
+
+	err := entry.ValidateIncreasing()
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "axis count")
+}
+
+func TestDatabaseEntry_MissingIncreasingParameter(t *testing.T) {
+	entry := testDatabaseEntry()
+
+	entry.Increasing = Increasing{
+		{},
+	}
+
+	err := entry.ValidateIncreasing()
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "missing increasing direction")
+}
+
+func TestDatabaseEntry_DecreasingDirection(t *testing.T) {
+	entry := testDatabaseEntry()
+
+	entry.Increasing = Increasing{
+		{
+			"P1": false,
+		},
+	}
+
+	require.NoError(
+		t,
+		entry.ValidateIncreasing(),
+	)
+}
+
 func TestDatabaseEntry_NewFalconDatabaseEntry_RangesError(
 	t *testing.T,
 ) {
@@ -173,4 +221,9 @@ func TestFalconDatabaseEntryFromFalcon_Success(
 	assert.Equal(t, expected.Title, out.Title)
 	assert.Equal(t, expected.Id, out.Id)
 	assert.Equal(t, expected.Timestamp, out.Timestamp)
+	assert.Equal(
+		t,
+		expected.Increasing,
+		out.Increasing,
+	)
 }

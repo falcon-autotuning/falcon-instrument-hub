@@ -1,0 +1,101 @@
+ScreeningGates: "SG1;CG0a;CG0b"
+PlungerGates: "P0;P1;P2;P20"
+Ohmics: "S0;S1;S3;S2"
+BarrierGates: "B0;B1;B2;B3;B20;B21"
+ReservoirGates: "AC0;AC1;AC2;AC3"
+num-unique-channels: 2
+groups:
+  group1:
+    Name: "Qubit"
+    NumDots: 3
+    ScreeningGates: "SG1;CG0a"
+    ReservoirGates: "AC0;AC1"
+    PlungerGates: "P0;P1;P2"
+    BarrierGates: "B0;B1;B2;B3"
+    Order: "S0;AC0;B0;P0;B1;P1;B2;P2;B3;AC1;S1"
+  group2:
+    Name: "Sensor"
+    NumDots: 1
+    ScreeningGates: "SG1;CG0b"
+    ReservoirGates: "AC2;AC3"
+    PlungerGates: "P20"
+    BarrierGates: "B20;B21"
+    Order: "S3;AC3;B20;P20;B21;AC2;S2"
+adjacency:
+  SG1: "AC0;AC1;AC2;AC3;B0;B1;B2;B3;B20;B21;P0;P1;P2;P20"
+  CG0a: "AC0;AC1;P0;P1;P2;B0;B1;B2;B3"
+  CG0b: "AC2;AC3;P20;B20;B21"
+  AC0: "S0;B0"
+  AC1: "S1;B3"
+  AC2: "S2;B21"
+  AC3: "S3;B20"
+  P0: "B0;B1"
+  P1: "B1;B2"
+  P2: "B2;B3"
+  P20: "B20;B21"
+max_safe_diff: 1.5
+safe_voltage_bounds: [-1.5, 1.5]
+wiringDC:
+  SG1:
+    resistance: 1740
+    capacitance: 0.0000000033
+  AC1:
+    resistance: 1740
+    capacitance: 0.0000000033
+  S1:
+    resistance: 1740
+    capacitance: 0.0000000033
+  S2:
+    resistance: 101000
+    capacitance: 0.0000000043
+  AC2:
+    resistance: 1740
+    capacitance: 0.0000000033
+  P20:
+    resistance: 1740
+    capacitance: 0.0000000033
+  B21:
+    resistance: 1740
+    capacitance: 0.0000000033
+  B20:
+    resistance: 101000
+    capacitance: 0.0000000043
+  AC3:
+    resistance: 1740
+    capacitance: 0.0000000033
+  S3:
+    resistance: 1740
+    capacitance: 0.0000000033
+  CG0b:
+    resistance: 1740
+    capacitance: 0.0000000033
+  S0:
+    resistance: 1740
+    capacitance: 0.0000000033
+  AC0:
+    resistance: 1740
+    capacitance: 0.0000000033
+  B0:
+    resistance: 1740
+    capacitance: 0.0000000033
+  P0:
+    resistance: 3200
+    capacitance: 0.0000001033
+  B1:
+    resistance: 3200
+    capacitance: 0.0000001033
+  P1:
+    resistance: 3200
+    capacitance: 0.0000001033
+  P2:
+    resistance: 3200
+    capacitance: 0.0000001033
+  B2:
+    resistance: 3200
+    capacitance: 0.0000001033
+  B3:
+    resistance: 3200
+    capacitance: 0.0000001033
+  CG0a:
+    resistance: 1740
+    capacitance: 0.0000000033

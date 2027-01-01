@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -264,8 +265,42 @@ func (m *Manager) Insert(
 		return CatalogEntry{}, err
 	}
 
+	log.Printf(
+		"[DATABASE] Writing HDF5: "+
+			"path=%s shape=%v ranges=%d domains=%d "+
+			"unit_domains=%d increasing=%d metadata=%d",
+		filePath,
+		entry.Shape,
+		len(entry.Ranges),
+		len(entry.DomainLabels),
+		len(entry.UnitDomain),
+		len(entry.Increasing),
+		len(entry.Metadata),
+	)
+
 	if err := m.hdf5Store.Write(filePath, entry); err != nil {
-		return CatalogEntry{}, err
+		log.Printf(
+			"[DATABASE] HDF5 WRITE FAILED: path=%s error=%+v",
+			filePath,
+			err,
+		)
+		if removeErr := os.Remove(filePath); removeErr != nil &&
+			!os.IsNotExist(removeErr) {
+
+			return CatalogEntry{}, fmt.Errorf(
+				"write HDF5 measurement %q: %w; "+
+					"additionally failed to remove incomplete file: %v",
+				filePath,
+				err,
+				removeErr,
+			)
+		}
+
+		return CatalogEntry{}, fmt.Errorf(
+			"write HDF5 measurement %q: %w",
+			filePath,
+			err,
+		)
 	}
 
 	shapeJSON, err := marshalJSON(

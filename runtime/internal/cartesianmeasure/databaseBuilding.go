@@ -103,6 +103,31 @@ func buildSweepInfo(
 			if err != nil {
 				return nil, err
 			}
+			if axis >= len(waveform.Space.Increasing) {
+				return nil, fmt.Errorf(
+					"missing increasing map for axis %d",
+					axis,
+				)
+			}
+
+			increasing, err := falconcore.ResolveIncreasing(
+				waveform.Space.Increasing[axis],
+				labelled.InstrumentPort,
+			)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"axis %d: %w",
+					axis,
+					err,
+				)
+			}
+
+			start := labelled.LesserBound
+			end := labelled.GreaterBound
+
+			if !increasing {
+				start, end = end, start
+			}
 
 			out = append(
 				out,
@@ -111,11 +136,11 @@ func buildSweepInfo(
 					Axis:    axis,
 					Points:  points,
 					Start: falconcore.Quantity{
-						Value: labelled.LesserBound,
+						Value: start,
 						Unit:  labelled.Unit,
 					},
 					End: falconcore.Quantity{
-						Value: labelled.GreaterBound,
+						Value: end,
 						Unit:  labelled.Unit,
 					},
 				},
@@ -320,16 +345,26 @@ func (h *CartesianMeasurementHandler) BuildDatabaseEntry(
 	}
 	meta := buildMetadata(voltages)
 
-	return falconcore.DatabaseEntry{
+	entry := falconcore.DatabaseEntry{
 		Shape:        dbShape,
 		UnitDomain:   unitDomain,
 		DomainLabels: waveform.Space.Axes,
+		Increasing:   waveform.Space.Increasing,
 		Ranges:       ranges,
 		Metadata:     meta,
 		Title:        h.Name(),
 		Id:           generateID(measurementID),
 		Timestamp:    int(time.Now().Unix()),
-	}, nil
+	}
+
+	if err := entry.ValidateIncreasing(); err != nil {
+		return falconcore.DatabaseEntry{}, fmt.Errorf(
+			"invalid measurement sweep directions: %w",
+			err,
+		)
+	}
+
+	return entry, nil
 }
 
 func BuildMeasurementResponse(
